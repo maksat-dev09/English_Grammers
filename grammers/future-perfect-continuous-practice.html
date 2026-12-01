@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Perfect Continuous – Practice</title>
+<style>
+  :root{--accent:#b45309;--accent2:#92400e;--ok:#16a34a;--err:#dc2626;--warn:#d97706;--bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
+  .page-header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px 22px;text-align:center;}
+  .page-header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;}
+  .page-header p{opacity:.88;margin-top:6px;font-size:.95rem;}
+  .container{max-width:860px;margin:0 auto;padding:20px 16px 100px;}
+  .verb-box{background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .verb-box h2{font-size:1rem;font-weight:700;color:#92400e;margin-bottom:10px;}
+  .verb-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  .verb-table th{background:#fef3c7;color:#78350f;padding:5px 8px;text-align:left;}
+  .verb-table td{padding:4px 8px;border-bottom:1px solid #fcd34d;}
+  .verb-table tr:last-child td{border-bottom:none;}
+  .hint-box{background:#fefce8;border:1.5px solid #fde68a;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .hint-box h2{font-size:1rem;font-weight:700;color:#92400e;margin-bottom:8px;}
+  .hint-box table{border-collapse:collapse;width:100%;font-size:.88rem;}
+  .hint-box td{padding:3px 8px;}
+  .hint-box .formula{font-family:monospace;background:#fef3c7;border-radius:4px;padding:2px 6px;}
+  .hint-box .examples{margin-top:8px;font-size:.88rem;}
+  .hint-box .examples li{margin-left:18px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .section h3{font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:14px;border-bottom:2px solid var(--border);padding-bottom:8px;}
+  .item{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;flex-wrap:wrap;}
+  .item-num{min-width:26px;font-weight:700;color:var(--muted);padding-top:2px;}
+  .item-body{flex:1;min-width:200px;}
+  .item-body label{display:block;margin-bottom:4px;}
+  input[type=text]{border:1.5px solid var(--border);border-radius:7px;padding:5px 10px;font-size:.93rem;width:100%;max-width:320px;transition:border-color .2s;}
+  input[type=text]:focus{outline:none;border-color:var(--accent);}
+  .inline-gap{display:inline-block;}
+  .inline-gap input[type=text]{width:100px;max-width:130px;}
+  .item-line{margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .choices label{display:inline-flex;align-items:center;gap:5px;margin-right:12px;cursor:pointer;padding:4px 10px;border-radius:6px;border:1.5px solid var(--border);font-size:.9rem;transition:background .15s;}
+  .choices label:hover{background:#f1f5f9;}
+  .choices input[type=radio]{accent-color:var(--accent);}
+  .fb{font-size:.85rem;font-weight:600;margin-left:4px;}
+  .fb.ok{color:var(--ok);}
+  .fb.err{color:var(--err);}
+  .show-ans{font-size:.8rem;color:var(--warn);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:6px;}
+  .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:8px;border:none;font-size:.88rem;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s;}
+  .btn:hover{opacity:.88;transform:translateY(-1px);}
+  .btn-check{background:var(--accent);color:#fff;}
+  .btn-show{background:#f59e0b;color:#fff;}
+  .btn-reset{background:#e2e8f0;color:var(--text);}
+  .btn-sm{padding:5px 11px;font-size:.82rem;}
+  .sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;}
+  textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.9rem;resize:vertical;min-height:60px;}
+  textarea:focus{outline:none;border-color:var(--accent);}
+  #counter{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#fff;border-radius:50px;padding:10px 20px;font-weight:700;font-size:.95rem;box-shadow:0 4px 16px rgba(180,83,9,.35);z-index:999;}
+  .word-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+  .word-chips .chip{background:#fef3c7;color:#78350f;border-radius:6px;padding:4px 10px;font-size:.88rem;cursor:pointer;user-select:none;border:1.5px solid #fcd34d;}
+  .word-chips .chip:hover{background:#fde68a;}
+  .word-answer{min-height:34px;border:1.5px dashed var(--border);border-radius:7px;padding:4px 8px;display:flex;flex-wrap:wrap;gap:6px;}
+  .word-answer .chip{background:#d1fae5;color:#065f46;border-color:#6ee7b7;cursor:pointer;}
+  @media(max-width:600px){.page-header h1{font-size:1.4rem;}.btn{padding:6px 12px;font-size:.82rem;}input[type=text]{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>Future Perfect Continuous — Practice</h1>
+  <p id="hdr-sub">Загрузка…</p>
+</div>
+<div class="container">
+
+<div class="verb-box">
+  <h2>📋 Глаголы этого листа</h2>
+  <table class="verb-table">
+    <tr><th>Глагол</th><th>V1 (base)</th><th>-ing form</th></tr>
+    <tr><td>play</td><td>play</td><td>playing</td></tr>
+    <tr><td>read</td><td>read</td><td>reading</td></tr>
+    <tr><td>write</td><td>write</td><td>writing</td></tr>
+    <tr><td>watch</td><td>watch</td><td>watching</td></tr>
+    <tr><td>cook</td><td>cook</td><td>cooking</td></tr>
+    <tr><td>eat</td><td>eat</td><td>eating</td></tr>
+    <tr><td>drink</td><td>drink</td><td>drinking</td></tr>
+    <tr><td>run</td><td>run</td><td>running</td></tr>
+    <tr><td>swim</td><td>swim</td><td>swimming</td></tr>
+    <tr><td>sleep</td><td>sleep</td><td>sleeping</td></tr>
+    <tr><td>study</td><td>study</td><td>studying</td></tr>
+    <tr><td>listen</td><td>listen</td><td>listening</td></tr>
+    <tr><td>clean</td><td>clean</td><td>cleaning</td></tr>
+    <tr><td>help</td><td>help</td><td>helping</td></tr>
+    <tr><td>talk</td><td>talk</td><td>talking</td></tr>
+  </table>
+</div>
+
+<div class="hint-box">
+  <h2>⚡ Подсказка на 1 минуту — Future Perfect Continuous</h2>
+  <table>
+    <tr><td>✅ (+)</td><td class="formula">Subject + will + have + been + V-ing</td></tr>
+    <tr><td>❌ (−)</td><td class="formula">Subject + will + not + have + been + V-ing (won't have been)</td></tr>
+    <tr><td>❓ (?)</td><td class="formula">Will + subject + have + been + V-ing?</td></tr>
+  </table>
+  <div class="examples">
+    <b>Маркеры времени:</b> by, for, by the time, how long<br>
+    <ul>
+      <li>She <b>will have been cooking</b> for two hours by 7 pm.</li>
+      <li>By next month, he <b>will have been running</b> for a year.</li>
+      <li><b>Will</b> they <b>have been studying</b> for three hours by then?</li>
+    </ul>
+  </div>
+</div>
+
+<div id="sections-container"></div>
+
+<div class="section" id="speaking-section">
+  <h3>🗣️ Расскажи про себя</h3>
+  <p style="margin-bottom:12px;color:var(--muted);font-size:.9rem;">Ответь на вопросы своими словами. Это упражнение не проверяется автоматически.</p>
+  <div id="speaking-items"></div>
+  <div style="margin-top:14px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:12px;font-size:.88rem;">
+    <b>Пример ответа:</b> By next year I <b>will have been studying</b> English for five years. By the summer I <b>will have been running</b> for six months.
+  </div>
+</div>
+
+</div>
+<div id="counter">✅ 0 / 0</div>
+
+<script>
+function norm(s){
+  if(!s)return '';
+  s=s.toString().toLowerCase().trim();
+  s=s.replace(/[\u2018\u2019\u201A\u201B]/g,"'");
+  s=s.replace(/[.,!?;:]/g,'');
+  const exp={"wasn't":"was not","weren't":"were not","isn't":"is not","aren't":"are not",
+    "didn't":"did not","doesn't":"does not","don't":"do not",
+    "hasn't":"has not","haven't":"have not","hadn't":"had not","won't":"will not",
+    "i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
+    "he's":"he is","she's":"she is","what's":"what is",
+    "i've":"i have","you've":"you have","we've":"we have","they've":"they have",
+    "i'd":"i had","he'd":"he had","she'd":"she had",
+    "i'll":"i will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will"};
+  for(const [k,v] of Object.entries(exp))s=s.replace(new RegExp('\\b'+k+'\\b','g'),v);
+  return s.replace(/\s+/g,' ').trim();
+}
+function checkAns(u,a){return a.split('||').map(norm).some(x=>x===norm(u));}
+let total=0,correct=0;const checked={};
+function updateCounter(){document.getElementById('counter').textContent='✅ '+correct+' / '+total;}
+function setItemResult(id,ok){if(checked[id]===ok)return;if(checked[id]===true)correct--;if(ok)correct++;checked[id]=ok;updateCounter();}
+
+const SECTIONS=[
+{title:"1. Вставь «will have been» или «won't have been»",type:"inline",items:[
+  {text:"She ___ cooking for two hours by 7 pm.",ans:"will have been"},
+  {text:"They ___ not studying for long by then.",ans:"will have been"},
+  {text:"___ he running for a year by next month?",ans:"Will have been"},
+  {text:"We ___ cleaning the house for three hours by noon.",ans:"will have been"},
+  {text:"___ Aibek swimming for an hour by then?",ans:"Will have been"},
+  {text:"I ___ not drinking coffee for a week by Friday.",ans:"will have been"},
+  {text:"___ they eating for long when you arrive?",ans:"Will have been"},
+  {text:"She ___ writing the letter for an hour by lunch.",ans:"will have been"},
+  {text:"My mum ___ not cooking for long by 5 pm.",ans:"will have been"},
+  {text:"___ Nurlan running for six months by the competition?",ans:"Will have been"},
+  {text:"The students ___ not listening for the whole lesson.",ans:"will have been"},
+  {text:"He ___ sleeping for ten hours by morning.",ans:"will have been"},
+]},
+{title:"2. Напиши -ing форму",type:"typed",items:[
+  {q:"play → ___",ans:"playing"},
+  {q:"read → ___",ans:"reading"},
+  {q:"write → ___",ans:"writing"},
+  {q:"watch → ___",ans:"watching"},
+  {q:"cook → ___",ans:"cooking"},
+  {q:"eat → ___",ans:"eating"},
+  {q:"drink → ___",ans:"drinking"},
+  {q:"run → ___",ans:"running"},
+  {q:"swim → ___",ans:"swimming"},
+  {q:"sleep → ___",ans:"sleeping"},
+  {q:"study → ___",ans:"studying"},
+  {q:"listen → ___",ans:"listening"},
+  {q:"clean → ___",ans:"cleaning"},
+  {q:"help → ___",ans:"helping"},
+  {q:"talk → ___",ans:"talking"},
+]},
+{title:"3. Раскрой скобки (Future Perfect Continuous)",type:"typed",items:[
+  {q:"She ___ (cook) for two hours by 7 pm.",ans:"will have been cooking"},
+  {q:"They ___ (not / study) for long by then.",ans:"will not have been studying||won't have been studying"},
+  {q:"___ he ___ (run) for a year by next month?",ans:"will he have been running"},
+  {q:"My mum ___ (cook) dinner for three hours by then.",ans:"will have been cooking"},
+  {q:"We ___ (not / watch) TV for long when she calls.",ans:"will not have been watching||won't have been watching"},
+  {q:"___ Aibek ___ (swim) for an hour by then?",ans:"will aibek have been swimming"},
+  {q:"They ___ (drink) tea for an hour by the time the lesson starts.",ans:"will have been drinking"},
+  {q:"Nurlan ___ (not / study) all night by exam day.",ans:"will not have been studying||won't have been studying"},
+  {q:"She ___ (listen) to music for two hours by noon.",ans:"will have been listening"},
+  {q:"___ you ___ (help) for long by the time they arrive?",ans:"will you have been helping"},
+  {q:"Aibek ___ (read) for an hour by class time.",ans:"will have been reading"},
+  {q:"My friends ___ (not / sleep) for eight hours by morning.",ans:"will not have been sleeping||won't have been sleeping"},
+  {q:"He ___ (clean) his room for an hour by the time she arrives.",ans:"will have been cleaning"},
+  {q:"I ___ (write) in my diary for thirty minutes by bed.",ans:"will have been writing"},
+  {q:"___ she ___ (talk) to him for long by the meeting?",ans:"will she have been talking"},
+  {q:"We ___ (eat) for an hour by the time the film starts.",ans:"will have been eating"},
+  {q:"She ___ (not / run) for six months by then.",ans:"will not have been running||won't have been running"},
+  {q:"They ___ (study) for three hours by exam day.",ans:"will have been studying"},
+  {q:"He ___ (not / drink) water for all day by noon.",ans:"will not have been drinking||won't have been drinking"},
+  {q:"My parents ___ (watch) TV for two hours by midnight.",ans:"will have been watching"},
+]},
+{title:"4. Множественный выбор",type:"choice",items:[
+  {q:"She will have been ___ for two hours by 7 pm.",opts:["cook","cooks","cooking","cooked"],ans:2},
+  {q:"They ___ have been studying for long by then.",opts:["has","won't","did","were"],ans:1},
+  {q:"___ he have been running for a year by next month?",opts:["Did","Has","Will","Was"],ans:2},
+  {q:"My mum will have been ___ dinner for three hours.",opts:["cook","cooking","cooked","cooks"],ans:1},
+  {q:"We won't have been ___ TV for long when she calls.",opts:["watch","watched","watches","watching"],ans:3},
+  {q:"___ Aibek have been swimming for an hour by then?",opts:["Did","Has","Will","Was"],ans:2},
+  {q:"They will have been ___ tea for an hour.",opts:["drink","drank","drinking","drunk"],ans:2},
+  {q:"She will have been ___ for thirty minutes by bed.",opts:["write","wrote","writing","writes"],ans:2},
+  {q:"The students won't have been ___ for the whole lesson.",opts:["listen","listened","listens","listening"],ans:3},
+  {q:"He will have been ___ for ten hours by morning.",opts:["sleep","slept","sleeping","sleeps"],ans:2},
+  {q:"___ you have been helping for long by the time they arrive?",opts:["Did","Has","Will","Were"],ans:2},
+  {q:"I will have been ___ in my diary for thirty minutes.",opts:["write","wrote","writing","writes"],ans:2},
+]},
+{title:"5. For / By — выражения длительности",type:"typed",items:[
+  {q:"She will have been cooking ___ two hours by 7 pm.",ans:"for"},
+  {q:"They will have been studying ___ three hours by exam day.",ans:"for"},
+  {q:"He will have been running ___ a year by next month.",ans:"for"},
+  {q:"We will have been cleaning the house ___ six months by then.",ans:"for"},
+  {q:"Aibek will have been swimming ___ an hour by then.",ans:"for"},
+  {q:"I will have been drinking tea ___ an hour by noon.",ans:"for"},
+  {q:"She will have been writing the letter ___ forty minutes.",ans:"for"},
+  {q:"The students will have been listening ___ twenty minutes.",ans:"for"},
+  {q:"He will have been sleeping ___ ten hours by morning.",ans:"for"},
+  {q:"They will have been playing tennis ___ six months by the competition.",ans:"for"},
+]},
+{title:"6. Утверждение / Отрицание / Вопрос",type:"typed",items:[
+  {q:"(+) She / cook / for two hours / by 7 pm",ans:"she will have been cooking for two hours by 7 pm"},
+  {q:"(−) They / study / for long / by then",ans:"they won't have been studying for long by then||they will not have been studying for long by then"},
+  {q:"(?) He / run / for a year / by next month",ans:"will he have been running for a year by next month"},
+  {q:"(+) My mum / clean / for three hours / by noon",ans:"my mum will have been cleaning for three hours by noon"},
+  {q:"(−) We / watch / TV / for long",ans:"we won't have been watching tv for long||we will not have been watching tv for long"},
+  {q:"(?) Aibek / swim / for an hour / by then",ans:"will aibek have been swimming for an hour by then"},
+  {q:"(+) They / drink / tea / for an hour / by then",ans:"they will have been drinking tea for an hour by then"},
+  {q:"(−) She / run / for six months / by then",ans:"she won't have been running for six months by then||she will not have been running for six months by then"},
+  {q:"(?) You / help / for long / by the time they arrive",ans:"will you have been helping for long by the time they arrive"},
+  {q:"(+) He / clean / his room / for an hour / by the time she arrives",ans:"he will have been cleaning his room for an hour by the time she arrives"},
+  {q:"(−) My friends / sleep / for eight hours / by morning",ans:"my friends won't have been sleeping for eight hours by morning||my friends will not have been sleeping for eight hours by morning"},
+  {q:"(?) She / talk / to him / for long / by the meeting",ans:"will she have been talking to him for long by the meeting"},
+  {q:"(+) I / write / in my diary / for thirty minutes / by bed",ans:"i will have been writing in my diary for thirty minutes by bed"},
+  {q:"(−) Nurlan / study / all night / by exam day",ans:"nurlan won't have been studying all night by exam day||nurlan will not have been studying all night by exam day"},
+  {q:"(?) We / eat / for an hour / by the time the film starts",ans:"will we have been eating for an hour by the time the film starts"},
+]},
+{title:"7. Краткие ответы",type:"typed",items:[
+  {q:"Will she have been cooking for two hours by 7 pm? (Yes)",ans:"yes she will"},
+  {q:"Will they have been studying for long by then? (No)",ans:"no they won't||no they will not"},
+  {q:"Will Nurlan have been running for six months by then? (Yes)",ans:"yes he will"},
+  {q:"Will you have been reading for an hour by then? (No)",ans:"no i won't||no i will not"},
+  {q:"Will your mum have been cleaning for three hours? (Yes)",ans:"yes she will"},
+  {q:"Will we have been watching TV for long? (No)",ans:"no we won't||no we will not"},
+  {q:"Will he have been sleeping for ten hours by morning? (Yes)",ans:"yes he will"},
+  {q:"Will the students have been listening for the whole lesson? (Yes)",ans:"yes they will"},
+  {q:"Will Aibek have been swimming for an hour by then? (No)",ans:"no he won't||no he will not"},
+  {q:"Will they have been drinking tea for an hour by then? (Yes)",ans:"yes they will"},
+]},
+{title:"8. Преврати в отрицание",type:"typed",items:[
+  {q:"She will have been cooking for two hours by 7 pm.",ans:"she won't have been cooking for two hours by 7 pm||she will not have been cooking for two hours by 7 pm"},
+  {q:"They will have been studying for three hours by exam day.",ans:"they won't have been studying for three hours by exam day||they will not have been studying for three hours by exam day"},
+  {q:"He will have been reading for an hour by then.",ans:"he won't have been reading for an hour by then||he will not have been reading for an hour by then"},
+  {q:"My mum will have been cleaning for three hours by noon.",ans:"my mum won't have been cleaning for three hours by noon||my mum will not have been cleaning for three hours by noon"},
+  {q:"We will have been watching that film for two hours.",ans:"we won't have been watching that film for two hours||we will not have been watching that film for two hours"},
+  {q:"She will have been writing the letter for forty minutes.",ans:"she won't have been writing the letter for forty minutes||she will not have been writing the letter for forty minutes"},
+  {q:"Aibek will have been swimming for a year by then.",ans:"aibek won't have been swimming for a year by then||aibek will not have been swimming for a year by then"},
+  {q:"The students will have been listening for the whole lesson.",ans:"the students won't have been listening for the whole lesson||the students will not have been listening for the whole lesson"},
+  {q:"I will have been sleeping for ten hours by morning.",ans:"i won't have been sleeping for ten hours by morning||i will not have been sleeping for ten hours by morning"},
+  {q:"Nurlan will have been running for six months by the competition.",ans:"nurlan won't have been running for six months by the competition||nurlan will not have been running for six months by the competition"},
+]},
+{title:"9. Составь вопрос",type:"typed",items:[
+  {q:"(Yes/No) she / cook / for two hours / by 7 pm",ans:"will she have been cooking for two hours by 7 pm"},
+  {q:"(Yes/No) they / study / for three hours / by exam day",ans:"will they have been studying for three hours by exam day"},
+  {q:"(Yes/No) Aibek / swim / for an hour / by then",ans:"will aibek have been swimming for an hour by then"},
+  {q:"(Wh: How long) she / cook / by 7 pm",ans:"how long will she have been cooking by 7 pm"},
+  {q:"(Wh: How long) he / run / by next month",ans:"how long will he have been running by next month"},
+  {q:"(Yes/No) your mum / clean / for three hours",ans:"will your mum have been cleaning for three hours"},
+  {q:"(Yes/No) you / read / for an hour / by then",ans:"will you have been reading for an hour by then"},
+  {q:"(Wh: How long) she / sleep / by morning",ans:"how long will she have been sleeping by morning"},
+  {q:"(Yes/No) the students / listen / for the whole lesson",ans:"will the students have been listening for the whole lesson"},
+  {q:"(Wh: How long) he / write / by bed",ans:"how long will he have been writing by bed"},
+  {q:"(Yes/No) we / eat / for an hour / by the time the film starts",ans:"will we have been eating for an hour by the time the film starts"},
+  {q:"(Wh: How long) Nurlan / run / by the competition",ans:"how long will nurlan have been running by the competition"},
+]},
+{title:"10. Найди и исправь ошибку",type:"typed",items:[
+  {q:"She will have been cook for two hours by 7 pm.",ans:"she will have been cooking for two hours by 7 pm"},
+  {q:"They won't have been studying for long by then. ✓ or ✗? Write the correct sentence.",ans:"they won't have been studying for long by then||they will not have been studying for long by then"},
+  {q:"Will he have been run for a year by next month?",ans:"will he have been running for a year by next month"},
+  {q:"My mum will have been cooking for three hours by noon. ✓ or ✗?",ans:"my mum will have been cooking for three hours by noon"},
+  {q:"We won't have been watch TV for long.",ans:"we won't have been watching tv for long||we will not have been watching tv for long"},
+  {q:"She will have been writting for forty minutes by bed.",ans:"she will have been writing for forty minutes by bed"},
+  {q:"Aibek will have been swiming for a year by then.",ans:"aibek will have been swimming for a year by then"},
+  {q:"He will have been sleep for ten hours by morning.",ans:"he will have been sleeping for ten hours by morning"},
+  {q:"The students won't have been listening for the whole lesson. ✓ or ✗?",ans:"the students won't have been listening for the whole lesson||the students will not have been listening for the whole lesson"},
+  {q:"Will she have been run for six months by then?",ans:"will she have been running for six months by then"},
+  {q:"They won't have been drinking coffee by noon. ✓ or ✗?",ans:"they won't have been drinking coffee by noon||they will not have been drinking coffee by noon"},
+  {q:"I will have been write in my diary for thirty minutes.",ans:"i will have been writing in my diary for thirty minutes"},
+]},
+{title:"11. Переведи на английский (RU→EN)",type:"typed",items:[
+  {q:"К 7 вечера она будет готовить уже два часа.",ans:"she will have been cooking for two hours by 7 pm"},
+  {q:"К тому времени они не будут учиться долго.",ans:"they won't have been studying for long by then||they will not have been studying for long by then"},
+  {q:"К следующему месяцу он будет бегать уже год?",ans:"will he have been running for a year by next month"},
+  {q:"К полудню моя мама будет убирать три часа.",ans:"my mum will have been cleaning for three hours by noon"},
+  {q:"Мы не будем долго смотреть телевизор, когда она позвонит.",ans:"we won't have been watching tv for long when she calls||we will not have been watching tv for long when she calls"},
+  {q:"К тому времени Айбек будет плавать уже час?",ans:"will aibek have been swimming for an hour by then"},
+  {q:"К началу урока они будут пить чай уже час.",ans:"they will have been drinking tea for an hour by the time the lesson starts"},
+  {q:"К дню экзамена Нурлан не будет учиться всю ночь.",ans:"nurlan won't have been studying all night by exam day||nurlan will not have been studying all night by exam day"},
+  {q:"К её приходу он будет убирать свою комнату уже час.",ans:"he will have been cleaning his room for an hour by the time she arrives"},
+  {q:"К ночи я буду писать в дневнике уже тридцать минут.",ans:"i will have been writing in my diary for thirty minutes by bed"},
+  {q:"К утру он будет спать уже десять часов.",ans:"he will have been sleeping for ten hours by morning"},
+  {q:"К соревнованиям Нурлан будет бегать уже шесть месяцев.",ans:"nurlan will have been running for six months by the competition"},
+]},
+{title:"12. Восстанови порядок слов",type:"word-order",items:[
+  {words:["She","will","have","been","cooking","for","two","hours","by","7","pm"],ans:"she will have been cooking for two hours by 7 pm"},
+  {words:["they","won't","have","been","studying","for","long","by","then"],ans:"they won't have been studying for long by then"},
+  {words:["Will","he","have","been","running","for","a","year","by","next","month"],ans:"will he have been running for a year by next month"},
+  {words:["My","mum","will","have","been","cleaning","for","three","hours","by","noon"],ans:"my mum will have been cleaning for three hours by noon"},
+  {words:["Aibek","will","have","been","swimming","for","a","year","by","then"],ans:"aibek will have been swimming for a year by then"},
+  {words:["they","will","have","been","drinking","tea","for","an","hour","by","then"],ans:"they will have been drinking tea for an hour by then"},
+  {words:["Will","she","have","been","writing","for","forty","minutes","by","bed"],ans:"will she have been writing for forty minutes by bed"},
+  {words:["he","won't","have","been","sleeping","for","ten","hours","by","morning"],ans:"he won't have been sleeping for ten hours by morning"},
+  {words:["Will","Nurlan","have","been","running","for","six","months","by","the","competition"],ans:"will nurlan have been running for six months by the competition"},
+  {words:["I","will","have","been","writing","in","my","diary","for","thirty","minutes"],ans:"i will have been writing in my diary for thirty minutes"},
+]},
+{title:"13. Мини-текст с пропусками",type:"typed",items:[
+  {q:"By next year, Nurlan ___ (study) English for five years.",ans:"will have been studying"},
+  {q:"By 7 pm, his mum ___ (cook) dinner for three hours.",ans:"will have been cooking"},
+  {q:"He ___ (not / drink) coffee for a week by Friday.",ans:"won't have been drinking||will not have been drinking"},
+  {q:"By the exam, Aibek ___ (read) for two months.",ans:"will have been reading"},
+  {q:"She ___ (not / sleep) well for a week by then.",ans:"won't have been sleeping||will not have been sleeping"},
+  {q:"By the time I call, they ___ (eat) for an hour.",ans:"will have been eating"},
+  {q:"He ___ (clean) his room for an hour by the time his parents arrive.",ans:"will have been cleaning"},
+  {q:"She ___ (write) for thirty minutes by bed.",ans:"will have been writing"},
+]},
+{title:"14. Финальный тест (смешанный)",type:"choice",items:[
+  {q:"She will have been ___ for two hours by 7 pm.",opts:["cook","cooks","cooking","cooked"],ans:2},
+  {q:"They won't have been ___ for long by then.",opts:["study","studies","studied","studying"],ans:3},
+  {q:"___ he have been running for a year by next month?",opts:["Did","Has","Will","Was"],ans:2},
+  {q:"My mum will have been ___ for three hours by noon.",opts:["clean","cleans","cleaning","cleaned"],ans:2},
+  {q:"We won't have been ___ TV for long when she calls.",opts:["watch","watched","watches","watching"],ans:3},
+  {q:"She will have been ___ for forty minutes by bed.",opts:["write","wrote","writing","writes"],ans:2},
+  {q:"___ Aibek have been swimming for an hour by then?",opts:["Did","Has","Will","Was"],ans:2},
+  {q:"The students won't have been ___ for the whole lesson.",opts:["listen","listened","listens","listening"],ans:3},
+  {q:"He will have been ___ for ten hours by morning.",opts:["sleep","slept","sleeping","sleeps"],ans:2},
+  {q:"I will have been ___ in my diary for thirty minutes.",opts:["write","wrote","writing","writes"],ans:2},
+]}
+];
+
+const SPEAKING=[
+  "By next year, how long will you have been studying English?",
+  "By the summer, what sport will you have been doing for the longest time?",
+  "How long will you have been sleeping by the time you wake up tomorrow?",
+  "By the end of this month, how long will you have been reading your current book?",
+  "What will you have been doing for the most hours by the end of this week?",
+  "By next month, how long will you have been helping your parents at home?",
+  "How long will you have been learning to cook or swim by then?",
+  "By this time next year, what skill will you have been practising the longest?"
+];
+
+let itemCount=0;const container=document.getElementById('sections-container');
+function makeId(){return 'item-'+(++itemCount);}
+function renderInline(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    const parts=it.text.split('___');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body"><div class="item-line">
+      <span>${parts[0]}</span><span class="inline-gap"><input type="text" id="${id}" placeholder="…" autocomplete="off"></span>
+      <span>${parts[1]||''}</span>
+      <button class="btn btn-check btn-sm" onclick="checkInline('${id}','${it.ans}')">Проверить</button>
+      <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderTyped(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label>${it.q}</label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="${id}" placeholder="Введите ответ…" autocomplete="off">
+        <button class="btn btn-check btn-sm" onclick="checkTyped('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderChoice(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const name='q'+makeId();const row=document.createElement('div');row.className='item';
+    let optsHtml=it.opts.map((o,oi)=>`<label><input type="radio" name="${name}" value="${oi}" onchange="checkChoice(this,'${name}',${it.ans})"> ${o}</label>`).join('');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <div style="margin-bottom:4px;">${it.q}</div>
+      <div class="choices" id="choices-${name}">${optsHtml}</div>
+      <span class="fb" id="fb-${name}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderWordOrder(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3><p style="font-size:.85rem;color:var(--muted);margin-bottom:10px;">Нажми на слово чтобы добавить в ответ. Нажми на слово в ответе чтобы убрать.</p>`;
+  sec.items.forEach((it,i)=>{
+    const id='wo-'+makeId();const row=document.createElement('div');row.className='item';
+    row.style.cssText='flex-direction:column;align-items:flex-start;';
+    const shuffled=[...it.words].sort(()=>Math.random()-.5);
+    row.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:6px;"><span class="item-num">${i+1}.</span></div>
+      <div class="word-chips" id="chips-${id}">${shuffled.map(w=>`<span class="chip" onclick="addChip(this,'${id}')">${w}</span>`).join('')}</div>
+      <div>Ответ: <div class="word-answer" id="ans-${id}"></div></div>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+        <button class="btn btn-check btn-sm" onclick="checkWO('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <button class="btn btn-reset btn-sm" onclick="resetWO('${id}')">↺</button>
+        <span class="fb" id="fb-${id}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function addSecActions(div){
+  const bar=document.createElement('div');bar.className='sec-actions';
+  bar.innerHTML=`<button class="btn btn-check btn-sm" onclick="checkAll(this)">✔ Проверить все</button>
+    <button class="btn btn-show btn-sm" onclick="showAll(this)">👁 Показать ответы</button>
+    <button class="btn btn-reset btn-sm" onclick="resetAll(this)">↺ Сбросить</button>`;
+  div.appendChild(bar);
+}
+function checkInline(id,ans){
+  const inp=document.getElementById(id);const fb=document.getElementById('fb-'+id);
+  const ok=checkAns(inp.value,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{inp.value=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function checkTyped(id,ans){checkInline(id,ans);}
+function checkChoice(radio,name,correctIdx){
+  const fb=document.getElementById('fb-'+name);const ok=parseInt(radio.value)===correctIdx;
+  setItemResult(name,ok);fb.textContent=ok?'✓ Верно!':'✗ Неверно';fb.className='fb '+(ok?'ok':'err');
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.disabled=true);
+}
+function checkWO(id,ans){
+  const ansDiv=document.getElementById('ans-'+id);const fb=document.getElementById('fb-'+id);
+  const user=Array.from(ansDiv.querySelectorAll('.chip')).map(c=>c.textContent).join(' ');
+  const ok=checkAns(user,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{ansDiv.innerHTML='';ansDiv.textContent=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function addChip(chip,id){
+  const ansDiv=document.getElementById('ans-'+id);const c=document.createElement('span');
+  c.className='chip';c.textContent=chip.textContent;
+  c.onclick=()=>{chip.style.visibility='visible';c.remove();};
+  ansDiv.appendChild(c);chip.style.visibility='hidden';
+}
+function resetWO(id){
+  const ansDiv=document.getElementById('ans-'+id);
+  Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove());
+  document.querySelectorAll(`#chips-${id} .chip`).forEach(c=>c.style.visibility='visible');
+  const fb=document.getElementById('fb-'+id);
+  if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+  updateCounter();fb.textContent='';
+}
+function checkAll(btn){const sec=btn.closest('.section');sec.querySelectorAll('.btn-check.btn-sm').forEach(b=>{if(b!==btn&&b.textContent.trim()==='Проверить')b.click();});}
+function showAll(btn){btn.closest('.section').querySelectorAll('.show-ans').forEach(b=>b.click());}
+function resetAll(btn){
+  const sec=btn.closest('.section');
+  sec.querySelectorAll('input[type=text]').forEach(inp=>{
+    const id=inp.id;if(!id)return;
+    if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+    inp.value='';const fb=document.getElementById('fb-'+id);
+    if(fb){fb.textContent='';const sb=fb.nextElementSibling;if(sb&&sb.classList.contains('show-ans'))sb.remove();}
+  });
+  sec.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.checked=false;r.disabled=false;const name=r.name;
+    const fb=document.getElementById('fb-'+name);if(fb)fb.textContent='';
+    if(checked[name]!==undefined){if(checked[name]===true)correct--;delete checked[name];}
+  });
+  sec.querySelectorAll('.word-answer').forEach(ansDiv=>Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove()));
+  sec.querySelectorAll('.word-chips .chip').forEach(c=>c.style.visibility='visible');
+  sec.querySelectorAll('.fb').forEach(f=>f.textContent='');
+  updateCounter();
+}
+function renderSpeaking(){
+  const div=document.getElementById('speaking-items');
+  SPEAKING.forEach((q,i)=>{
+    const item=document.createElement('div');item.className='item';
+    item.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label style="margin-bottom:4px;">${q}</label>
+      <textarea placeholder="Напиши свой ответ здесь…" rows="2"></textarea></div>`;
+    div.appendChild(item);
+  });
+}
+SECTIONS.forEach(sec=>{
+  if(sec.type==='inline')renderInline(sec);
+  else if(sec.type==='typed')renderTyped(sec);
+  else if(sec.type==='choice')renderChoice(sec);
+  else if(sec.type==='word-order')renderWordOrder(sec);
+});
+renderSpeaking();
+let totalItems=0;SECTIONS.forEach(s=>totalItems+=s.items.length);
+total=totalItems;
+document.getElementById('hdr-sub').textContent=SECTIONS.length+' разделов, '+totalItems+' заданий и раздел для речи';
+updateCounter();
+</script>
+</body>
+</html>

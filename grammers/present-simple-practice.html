@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Simple – Practice</title>
+<style>
+  :root {
+    --accent: #4f46e5;
+    --accent2: #7c3aed;
+    --ok: #16a34a;
+    --err: #dc2626;
+    --warn: #d97706;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; }
+  .page-header { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; padding: 28px 20px 22px; text-align: center; }
+  .page-header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -.5px; }
+  .page-header p { opacity: .88; margin-top: 6px; font-size: .95rem; }
+  .container { max-width: 860px; margin: 0 auto; padding: 20px 16px 100px; }
+
+  /* verb table */
+  .verb-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .verb-box h2 { font-size: 1rem; font-weight: 700; color: #1d4ed8; margin-bottom: 10px; }
+  .verb-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  .verb-table th { background: #dbeafe; color: #1e40af; padding: 5px 8px; text-align: left; }
+  .verb-table td { padding: 4px 8px; border-bottom: 1px solid #bfdbfe; }
+  .verb-table tr:last-child td { border-bottom: none; }
+
+  /* hint */
+  .hint-box { background: #fefce8; border: 1.5px solid #fde68a; border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .hint-box h2 { font-size: 1rem; font-weight: 700; color: #92400e; margin-bottom: 8px; }
+  .hint-box table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+  .hint-box td { padding: 3px 8px; }
+  .hint-box .formula { font-family: monospace; background: #fef3c7; border-radius: 4px; padding: 2px 6px; }
+  .hint-box .examples { margin-top: 8px; font-size: .88rem; }
+  .hint-box .examples li { margin-left: 18px; }
+
+  /* section card */
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 22px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .section h3 { font-size: 1.05rem; font-weight: 700; color: var(--accent); margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+
+  /* items */
+  .item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 11px; flex-wrap: wrap; }
+  .item-num { min-width: 26px; font-weight: 700; color: var(--muted); padding-top: 2px; }
+  .item-body { flex: 1; min-width: 200px; }
+  .item-body label { display: block; margin-bottom: 4px; }
+  input[type=text] { border: 1.5px solid var(--border); border-radius: 7px; padding: 5px 10px; font-size: .93rem; width: 100%; max-width: 320px; transition: border-color .2s; }
+  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .inline-gap { display: inline-block; }
+  .inline-gap input[type=text] { width: 110px; max-width: 140px; }
+  .item-line { margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+  /* radio */
+  .choices label { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; cursor: pointer; padding: 4px 10px; border-radius: 6px; border: 1.5px solid var(--border); font-size: .9rem; transition: background .15s; }
+  .choices label:hover { background: #f1f5f9; }
+  .choices input[type=radio] { accent-color: var(--accent); }
+
+  /* feedback */
+  .fb { font-size: .85rem; font-weight: 600; margin-left: 4px; }
+  .fb.ok { color: var(--ok); }
+  .fb.err { color: var(--err); }
+  .show-ans { font-size: .8rem; color: var(--warn); background: none; border: none; cursor: pointer; text-decoration: underline; margin-left: 6px; }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 16px; border-radius: 8px; border: none; font-size: .88rem; font-weight: 600; cursor: pointer; transition: opacity .15s, transform .1s; }
+  .btn:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-check { background: var(--accent); color: #fff; }
+  .btn-show { background: #f59e0b; color: #fff; }
+  .btn-reset { background: #e2e8f0; color: var(--text); }
+  .btn-sm { padding: 5px 11px; font-size: .82rem; }
+  .sec-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+
+  /* textarea */
+  textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: .9rem; resize: vertical; min-height: 60px; }
+  textarea:focus { outline: none; border-color: var(--accent); }
+
+  /* sticky counter */
+  #counter { position: fixed; bottom: 18px; right: 18px; background: var(--accent); color: #fff; border-radius: 50px; padding: 10px 20px; font-weight: 700; font-size: .95rem; box-shadow: 0 4px 16px rgba(79,70,229,.35); z-index: 999; }
+
+  /* word-order sortable */
+  .word-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .word-chips .chip { background: #e0e7ff; color: var(--accent); border-radius: 6px; padding: 4px 10px; font-size: .88rem; cursor: pointer; user-select: none; border: 1.5px solid #c7d2fe; }
+  .word-chips .chip:hover { background: #c7d2fe; }
+  .word-answer { min-height: 34px; border: 1.5px dashed var(--border); border-radius: 7px; padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 6px; cursor: pointer; }
+  .word-answer .chip { background: #d1fae5; color: #065f46; border-color: #6ee7b7; cursor: pointer; }
+
+  @media(max-width:600px) {
+    .page-header h1 { font-size: 1.4rem; }
+    .btn { padding: 6px 12px; font-size: .82rem; }
+    input[type=text] { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>Present Simple — Practice</h1>
+  <p id="hdr-sub">Загрузка…</p>
+</div>
+
+<div class="container">
+
+<!-- Verb table -->
+<div class="verb-box">
+  <h2>📋 Глаголы этого листа</h2>
+  <table class="verb-table">
+    <tr><th>Глагол</th><th>V1 (base)</th><th>V1+s (he/she/it)</th><th>-ing</th></tr>
+    <tr><td>play</td><td>play</td><td>plays</td><td>playing</td></tr>
+    <tr><td>read</td><td>read</td><td>reads</td><td>reading</td></tr>
+    <tr><td>write</td><td>write</td><td>writes</td><td>writing</td></tr>
+    <tr><td>watch</td><td>watch</td><td>watches</td><td>watching</td></tr>
+    <tr><td>cook</td><td>cook</td><td>cooks</td><td>cooking</td></tr>
+    <tr><td>eat</td><td>eat</td><td>eats</td><td>eating</td></tr>
+    <tr><td>drink</td><td>drink</td><td>drinks</td><td>drinking</td></tr>
+    <tr><td>run</td><td>run</td><td>runs</td><td>running</td></tr>
+    <tr><td>swim</td><td>swim</td><td>swims</td><td>swimming</td></tr>
+    <tr><td>sleep</td><td>sleep</td><td>sleeps</td><td>sleeping</td></tr>
+    <tr><td>study</td><td>study</td><td>studies</td><td>studying</td></tr>
+    <tr><td>listen</td><td>listen</td><td>listens</td><td>listening</td></tr>
+    <tr><td>clean</td><td>clean</td><td>cleans</td><td>cleaning</td></tr>
+    <tr><td>help</td><td>help</td><td>helps</td><td>helping</td></tr>
+    <tr><td>talk</td><td>talk</td><td>talks</td><td>talking</td></tr>
+  </table>
+</div>
+
+<!-- Hint -->
+<div class="hint-box">
+  <h2>⚡ Подсказка на 1 минуту — Present Simple</h2>
+  <table>
+    <tr><td>✅ (+)</td><td class="formula">I/You/We/They + V1 &nbsp;|&nbsp; He/She/It + V1+s</td></tr>
+    <tr><td>❌ (−)</td><td class="formula">I/You/We/They + don't + V1 &nbsp;|&nbsp; He/She/It + doesn't + V1</td></tr>
+    <tr><td>❓ (?)</td><td class="formula">Do + I/you/we/they + V1? &nbsp;|&nbsp; Does + he/she/it + V1?</td></tr>
+  </table>
+  <div class="examples">
+    <b>Маркеры времени:</b> every day, always, usually, often, sometimes, never, on Mondays<br>
+    <ul>
+      <li>She <b>reads</b> every evening. &nbsp;→&nbsp; He/she/it + reads</li>
+      <li>They <b>don't watch</b> TV on Sundays.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Sections rendered by JS -->
+<div id="sections-container"></div>
+
+<!-- Speaking -->
+<div class="section" id="speaking-section">
+  <h3>🗣️ Расскажи про себя</h3>
+  <p style="margin-bottom:12px;color:var(--muted);font-size:.9rem;">Ответь на вопросы своими словами. Это упражнение не проверяется автоматически.</p>
+  <div id="speaking-items"></div>
+  <div style="margin-top:14px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;font-size:.88rem;">
+    <b>Пример ответа:</b> I usually <b>study</b> English every morning. I <b>drink</b> tea and <b>eat</b> breakfast before school. My sister <b>reads</b> books every evening and <b>helps</b> me with homework.
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div id="counter">✅ 0 / 0</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  UTILITY
+// ─────────────────────────────────────────────
+function norm(s){
+  if(!s) return '';
+  s = s.toString().toLowerCase().trim();
+  s = s.replace(/[\u2018\u2019\u201A\u201B]/g,"'");
+  s = s.replace(/[.,!?;:]/g,'');
+  // expand contractions
+  const exp = {
+    "doesn't":"does not","don't":"do not","didn't":"did not",
+    "isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not",
+    "hasn't":"has not","haven't":"have not","hadn't":"had not",
+    "won't":"will not","wouldn't":"would not","shouldn't":"should not",
+    "he's":"he is","she's":"she is","it's":"it is","that's":"that is","what's":"what is",
+    "i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
+    "i've":"i have","you've":"you have","we've":"we have","they've":"they have",
+    "i'd":"i had","he'd":"he had","she'd":"she had",
+    "i'll":"i will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will"
+  };
+  for(const [k,v] of Object.entries(exp)) s=s.replace(new RegExp('\\b'+k+'\\b','g'),v);
+  s = s.replace(/\s+/g,' ').trim();
+  return s;
+}
+
+function checkAns(userRaw, acceptedRaw){
+  const u = norm(userRaw);
+  return acceptedRaw.split('||').map(norm).some(a=>a===u);
+}
+
+// ─────────────────────────────────────────────
+//  SCORE
+// ─────────────────────────────────────────────
+let total=0, correct=0;
+const checked = {}; // id -> bool (last result per item)
+function updateCounter(){ document.getElementById('counter').textContent='✅ '+correct+' / '+total; }
+function setItemResult(id, ok){
+  if(checked[id]===ok) return;
+  if(checked[id]===true) correct--;
+  if(ok) correct++;
+  checked[id]=ok;
+  updateCounter();
+}
+
+// ─────────────────────────────────────────────
+//  DATA
+// ─────────────────────────────────────────────
+const SECTIONS = [
+{
+  title:"1. Выбери вспомогательный глагол",
+  type:"inline",
+  items:[
+    {text:"She ___ not play football.", ans:"does"},
+    {text:"They ___ eat lunch at school.", ans:"do"},
+    {text:"___ he swim every morning?", ans:"Does"},
+    {text:"We ___ not watch TV every day.", ans:"do"},
+    {text:"___ your mum cook dinner?", ans:"Does"},
+    {text:"Aibek ___ not drink coffee.", ans:"does"},
+    {text:"___ I need to run faster?", ans:"Do"},
+    {text:"The students ___ not listen carefully.", ans:"do"},
+    {text:"___ Nurlan read books every week?", ans:"Does"},
+    {text:"My friends ___ not sleep early.", ans:"do"},
+    {text:"She ___ not clean her room often.", ans:"does"},
+    {text:"___ you help your parents?", ans:"Do"},
+  ]
+},
+{
+  title:"2. Форма глагола (V1 или V1+s)",
+  type:"inline",
+  items:[
+    {text:"My dad always ___ (cook) on Sundays.", ans:"cooks"},
+    {text:"We often ___ (play) chess after school.", ans:"play"},
+    {text:"She never ___ (run) in the mornings.", ans:"runs"},
+    {text:"They usually ___ (watch) films at the weekend.", ans:"watch"},
+    {text:"He ___ (drink) tea every morning.", ans:"drinks"},
+    {text:"I always ___ (study) before exams.", ans:"study"},
+    {text:"My sister ___ (read) books every night.", ans:"reads"},
+    {text:"You often ___ (help) your classmates.", ans:"help"},
+    {text:"Aibek ___ (swim) on Tuesdays.", ans:"swims"},
+    {text:"The children ___ (eat) lunch at noon.", ans:"eat"},
+    {text:"Nurlan sometimes ___ (talk) too fast.", ans:"talks"},
+    {text:"We always ___ (listen) to music.", ans:"listen"},
+    {text:"She often ___ (clean) the kitchen.", ans:"cleans"},
+    {text:"They ___ (write) letters to their grandparents.", ans:"write"},
+    {text:"He ___ (sleep) eight hours every night.", ans:"sleeps"},
+  ]
+},
+{
+  title:"3. Раскрой скобки (20 заданий)",
+  type:"typed",
+  items:[
+    {q:"I ___ (play) football every Saturday.", ans:"play"},
+    {q:"She ___ (not / eat) meat.", ans:"doesn't eat||does not eat"},
+    {q:"___ they ___ (swim) in the lake?", ans:"Do swim", twoGap:true, g1:"Do", g2:"swim"},
+    {q:"My mum ___ (cook) dinner every day.", ans:"cooks"},
+    {q:"We ___ (not / watch) TV on school days.", ans:"don't watch||do not watch"},
+    {q:"___ he ___ (run) every morning?", ans:"Does run", twoGap:true, g1:"Does", g2:"run"},
+    {q:"They ___ (drink) water after sport.", ans:"drink"},
+    {q:"Nurlan ___ (not / study) on Fridays.", ans:"doesn't study||does not study"},
+    {q:"She ___ (listen) to podcasts every evening.", ans:"listens"},
+    {q:"___ you ___ (help) at home?", ans:"Do help", twoGap:true, g1:"Do", g2:"help"},
+    {q:"Aibek ___ (read) a new book every month.", ans:"reads"},
+    {q:"My friends ___ (not / sleep) early.", ans:"don't sleep||do not sleep"},
+    {q:"He ___ (clean) his room on Saturdays.", ans:"cleans"},
+    {q:"I ___ (write) in my diary every night.", ans:"write"},
+    {q:"___ she ___ (talk) to her friends online?", ans:"Does talk", twoGap:true, g1:"Does", g2:"talk"},
+    {q:"We ___ (eat) breakfast together.", ans:"eat"},
+    {q:"She ___ (not / run) in cold weather.", ans:"doesn't run||does not run"},
+    {q:"They ___ (study) English at school.", ans:"study"},
+    {q:"He ___ (not / drink) juice.", ans:"doesn't drink||does not drink"},
+    {q:"My parents ___ (watch) the news every evening.", ans:"watch"},
+  ]
+},
+{
+  title:"4. Множественный выбор",
+  type:"choice",
+  items:[
+    {q:"She ___ TV every evening.", opts:["watch","watches","is watching","watched"], ans:1},
+    {q:"They ___ not eat fast food.", opts:["does","do","is","are"], ans:1},
+    {q:"___ he swim every day?", opts:["Do","Are","Does","Is"], ans:2},
+    {q:"My mum ___ dinner at 6 pm.", opts:["cook","cooks","cooking","cooked"], ans:1},
+    {q:"We ___ not read comics.", opts:["does","do","did","have"], ans:1},
+    {q:"Nurlan ___ very fast.", opts:["run","runs","running","ran"], ans:1},
+    {q:"___ you help at home?", opts:["Does","Are","Do","Is"], ans:2},
+    {q:"She ___ not drink coffee.", opts:["do","does","is","has"], ans:1},
+    {q:"The students ___ English every day.", opts:["studies","study","studying","studied"], ans:1},
+    {q:"Aibek ___ books at the library.", opts:["read","reads","reading","readed"], ans:1},
+    {q:"I ___ eight hours every night.", opts:["sleeps","sleep","sleeping","slept"], ans:1},
+    {q:"___ your parents cook at home?", opts:["Does","Are","Do","Is"], ans:2},
+  ]
+},
+{
+  title:"5. Утверждение / Отрицание / Вопрос (напиши полное предложение)",
+  type:"typed",
+  items:[
+    {q:"(+) He / play / tennis / every day", ans:"he plays tennis every day"},
+    {q:"(−) I / drink / coffee", ans:"i don't drink coffee||i do not drink coffee"},
+    {q:"(?) She / cook / dinner / every evening", ans:"does she cook dinner every evening"},
+    {q:"(+) We / listen / to music / after school", ans:"we listen to music after school"},
+    {q:"(−) Nurlan / watch / TV / in the morning", ans:"nurlan doesn't watch tv in the morning||nurlan does not watch tv in the morning"},
+    {q:"(?) They / swim / on Tuesdays", ans:"do they swim on tuesdays"},
+    {q:"(+) My mum / clean / the house / on Saturdays", ans:"my mum cleans the house on saturdays"},
+    {q:"(−) She / run / every morning", ans:"she doesn't run every morning||she does not run every morning"},
+    {q:"(?) He / read / books / at the library", ans:"does he read books at the library"},
+    {q:"(+) The students / study / hard", ans:"the students study hard"},
+    {q:"(−) Aibek / eat / breakfast / at home", ans:"aibek doesn't eat breakfast at home||aibek does not eat breakfast at home"},
+    {q:"(?) You / help / your parents / every day", ans:"do you help your parents every day"},
+    {q:"(+) She / write / in her diary / every night", ans:"she writes in her diary every night"},
+    {q:"(−) They / talk / in the library", ans:"they don't talk in the library||they do not talk in the library"},
+    {q:"(?) He / sleep / early", ans:"does he sleep early"},
+  ]
+},
+{
+  title:"6. Краткие ответы",
+  type:"typed",
+  items:[
+    {q:"Does she eat lunch at school? (Yes)", ans:"yes she does"},
+    {q:"Do they swim every day? (No)", ans:"no they don't||no they do not"},
+    {q:"Does Nurlan cook dinner? (Yes)", ans:"yes he does"},
+    {q:"Do you read every night? (No)", ans:"no i don't||no i do not"},
+    {q:"Does your mum clean the house? (Yes)", ans:"yes she does"},
+    {q:"Do we study on Sundays? (No)", ans:"no we don't||no we do not"},
+    {q:"Does he run in the mornings? (Yes)", ans:"yes he does"},
+    {q:"Do the students listen carefully? (Yes)", ans:"yes they do"},
+    {q:"Does Aibek write every day? (No)", ans:"no he doesn't||no he does not"},
+    {q:"Do they watch films at weekends? (Yes)", ans:"yes they do"},
+  ]
+},
+{
+  title:"7. Преврати в отрицание",
+  type:"typed",
+  items:[
+    {q:"She plays tennis every day.", ans:"she doesn't play tennis every day||she does not play tennis every day"},
+    {q:"They drink juice every morning.", ans:"they don't drink juice every morning||they do not drink juice every morning"},
+    {q:"He cooks breakfast on Sundays.", ans:"he doesn't cook breakfast on sundays||he does not cook breakfast on sundays"},
+    {q:"We watch TV at night.", ans:"we don't watch tv at night||we do not watch tv at night"},
+    {q:"Aibek reads books every week.", ans:"aibek doesn't read books every week||aibek does not read books every week"},
+    {q:"My sister runs every morning.", ans:"my sister doesn't run every morning||my sister does not run every morning"},
+    {q:"The students study hard.", ans:"the students don't study hard||the students do not study hard"},
+    {q:"She listens to podcasts.", ans:"she doesn't listen to podcasts||she does not listen to podcasts"},
+    {q:"I eat breakfast early.", ans:"i don't eat breakfast early||i do not eat breakfast early"},
+    {q:"They clean their rooms.", ans:"they don't clean their rooms||they do not clean their rooms"},
+  ]
+},
+{
+  title:"8. Составь вопрос",
+  type:"typed",
+  items:[
+    {q:"(Yes/No) she / drink / coffee / every morning", ans:"does she drink coffee every morning"},
+    {q:"(Yes/No) they / play / football / on Saturdays", ans:"do they play football on saturdays"},
+    {q:"(Yes/No) Nurlan / help / his mum / at home", ans:"does nurlan help his mum at home"},
+    {q:"(Wh: What) she / eat / for breakfast", ans:"what does she eat for breakfast"},
+    {q:"(Wh: Where) he / run / every morning", ans:"where does he run every morning"},
+    {q:"(Wh: When) they / study / English", ans:"when do they study english"},
+    {q:"(Yes/No) you / swim / every week", ans:"do you swim every week"},
+    {q:"(Wh: Who) ___ reads books every night", ans:"who reads books every night"},
+    {q:"(Wh: How often) she / clean / the kitchen", ans:"how often does she clean the kitchen"},
+    {q:"(Yes/No) your parents / watch / the news", ans:"do your parents watch the news"},
+    {q:"(Wh: What) he / write / in his notebook", ans:"what does he write in his notebook"},
+    {q:"(Wh: How) Aibek / talk / to his friends", ans:"how does aibek talk to his friends"},
+  ]
+},
+{
+  title:"9. Найди и исправь ошибку",
+  type:"typed",
+  items:[
+    {q:"She don't read books every night.", ans:"she doesn't read books every night||she does not read books every night"},
+    {q:"Do he swim every morning?", ans:"does he swim every morning"},
+    {q:"They doesn't watch TV on school days.", ans:"they don't watch tv on school days||they do not watch tv on school days"},
+    {q:"He play football every Saturday.", ans:"he plays football every saturday"},
+    {q:"Does she cooks dinner every day?", ans:"does she cook dinner every day"},
+    {q:"We doesn't eat breakfast together.", ans:"we don't eat breakfast together||we do not eat breakfast together"},
+    {q:"Do she runs every morning?", ans:"does she run every morning"},
+    {q:"My mum don't clean the house.", ans:"my mum doesn't clean the house||my mum does not clean the house"},
+    {q:"He studies very hardly.", ans:"he studies very hard"},
+    {q:"Does they listen to music?", ans:"do they listen to music"},
+    {q:"She writtes in her diary every day.", ans:"she writes in her diary every day"},
+    {q:"My friends doesn't help at home.", ans:"my friends don't help at home||my friends do not help at home"},
+  ]
+},
+{
+  title:"10. Переведи на английский (RU→EN)",
+  type:"typed",
+  items:[
+    {q:"Она каждый день пьёт чай.", ans:"she drinks tea every day"},
+    {q:"Они не смотрят телевизор по утрам.", ans:"they don't watch tv in the morning||they do not watch tv in the morning||they don't watch tv in the mornings||they do not watch tv in the mornings"},
+    {q:"Ты помогаешь родителям?", ans:"do you help your parents"},
+    {q:"Он не бегает по утрам.", ans:"he doesn't run in the morning||he does not run in the morning||he doesn't run in the mornings||he does not run in the mornings"},
+    {q:"Мы каждый день учим английский.", ans:"we study english every day"},
+    {q:"Нурлан плавает по вторникам.", ans:"nurlan swims on tuesdays"},
+    {q:"Моя мама готовит ужин каждый вечер.", ans:"my mum cooks dinner every evening||my mom cooks dinner every evening"},
+    {q:"Он читает книги каждую неделю?", ans:"does he read books every week"},
+    {q:"Дети не едят мясо.", ans:"the children don't eat meat||the children do not eat meat"},
+    {q:"Айбек пишет в дневнике каждую ночь.", ans:"aibek writes in his diary every night"},
+    {q:"Они убирают комнаты по субботам.", ans:"they clean their rooms on saturdays"},
+    {q:"Ты слушаешь музыку после школы?", ans:"do you listen to music after school"},
+  ]
+},
+{
+  title:"11. Восстанови порядок слов",
+  type:"word-order",
+  items:[
+    {words:["She","reads","every","night","books"], ans:"she reads books every night"},
+    {words:["do","they","football","play","on","Saturdays"], ans:"do they play football on saturdays"},
+    {words:["cook","doesn't","dinner","he","every","day"], ans:"he doesn't cook dinner every day"},
+    {words:["my","mum","always","cleans","the","kitchen"], ans:"my mum always cleans the kitchen"},
+    {words:["does","swim","she","every","morning"], ans:"does she swim every morning"},
+    {words:["never","they","eat","fast","food"], ans:"they never eat fast food"},
+    {words:["Aibek","studies","hard","English"], ans:"aibek studies english hard"},
+    {words:["do","your","parents","help","you"], ans:"do your parents help you"},
+    {words:["he","runs","every","morning","doesn't"], ans:"he doesn't run every morning"},
+    {words:["Nurlan","listens","to","music","after","school"], ans:"nurlan listens to music after school"},
+  ]
+},
+{
+  title:"12. Маркеры времени (вставь подходящий маркер)",
+  type:"typed",
+  items:[
+    {q:"She ___ eats breakfast at 7 am. (каждый день)", ans:"always||every day||usually"},
+    {q:"We play football ___ Saturdays. (по субботам)", ans:"on"},
+    {q:"He ___ drinks coffee. (никогда)", ans:"never"},
+    {q:"They ___ watch TV in the evenings. (обычно)", ans:"usually"},
+    {q:"Aibek swims ___ week. (каждую)", ans:"every"},
+    {q:"My mum cooks ___ day. (каждый)", ans:"every"},
+    {q:"She ___ listens to music after school. (всегда)", ans:"always"},
+    {q:"Do they eat out ___? (иногда)", ans:"sometimes"},
+  ]
+},
+{
+  title:"13. Мини-текст с пропусками",
+  type:"typed",
+  items:[
+    {q:"Nurlan ___ (get up) at 7 every day. [use: wake up = get up, answer: gets up → type the correct Present Simple form of 'wake up': он встаёт → he ___]", ans:"gets up||wakes up"},
+    {q:"He ___ (eat) breakfast with his family.", ans:"eats"},
+    {q:"His mum ___ (cook) eggs every morning.", ans:"cooks"},
+    {q:"Nurlan ___ (not / drink) tea; he ___ (drink) water. [first gap]", ans:"doesn't drink||does not drink"},
+    {q:"Nurlan ___ (not / drink) tea; he ___ (drink) water. [second gap]", ans:"drinks"},
+    {q:"After breakfast he ___ (run) for thirty minutes.", ans:"runs"},
+    {q:"Then he ___ (read) the news on his phone.", ans:"reads"},
+    {q:"In the evening he ___ (help) his mum clean the kitchen.", ans:"helps"},
+  ]
+},
+{
+  title:"14. Финальный тест (смешанный)",
+  type:"choice",
+  items:[
+    {q:"My sister ___ tennis on Mondays.", opts:["play","plays","playing","played"], ans:1},
+    {q:"___ they drink coffee every morning?", opts:["Does","Are","Do","Is"], ans:2},
+    {q:"He ___ not eat vegetables.", opts:["do","does","is","has"], ans:1},
+    {q:"The students always ___ after class.", opts:["studies","study","studying","studied"], ans:1},
+    {q:"She ___ her room every Saturday.", opts:["clean","cleans","cleaning","cleaned"], ans:1},
+    {q:"___ Aibek swim at the weekend?", opts:["Do","Are","Does","Is"], ans:2},
+    {q:"They ___ TV every evening.", opts:["watches","watch","watching","watched"], ans:1},
+    {q:"My mum ___ not help with homework.", opts:["do","does","is","has"], ans:1},
+    {q:"I ___ books before bed.", opts:["reads","read","reading","readed"], ans:1},
+    {q:"___ she run every morning?", opts:["Do","Are","Does","Is"], ans:2},
+  ]
+}
+];
+
+const SPEAKING = [
+  "What do you usually do in the morning?",
+  "How often do you help at home?",
+  "Does your mum or dad cook dinner?",
+  "What do you eat for breakfast every day?",
+  "Do you study English every day? Why / Why not?",
+  "How often do you play sport or run?",
+  "What does your best friend do after school?",
+  "Do you read books? What do you read?"
+];
+
+// ─────────────────────────────────────────────
+//  RENDER
+// ─────────────────────────────────────────────
+let itemCount = 0;
+const container = document.getElementById('sections-container');
+
+function makeId(){ return 'item-' + (++itemCount); }
+
+function renderInline(sec, secIdx){
+  const div = document.createElement('div');
+  div.className = 'section';
+  div.innerHTML = `<h3>${sec.title}</h3>`;
+  sec.items.forEach((it, i)=>{
+    const id = makeId();
+    const row = document.createElement('div');
+    row.className = 'item';
+    row.innerHTML = `<span class="item-num">${i+1}.</span><div class="item-body">
+      <div class="item-line">
+        <span>${it.text.split('___')[0]}</span>
+        <span class="inline-gap"><input type="text" id="${id}" placeholder="…" autocomplete="off"></span>
+        <span>${it.text.split('___')[1]||''}</span>
+        <button class="btn btn-check btn-sm" onclick="checkInline('${id}','${it.ans}')">Проверить</button>
+        <span class="fb" id="fb-${id}"></span>
+      </div>
+    </div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div, sec.items, 'inline', null);
+  container.appendChild(div);
+}
+
+function renderTyped(sec, secIdx){
+  const div = document.createElement('div');
+  div.className = 'section';
+  div.innerHTML = `<h3>${sec.title}</h3>`;
+  sec.items.forEach((it, i)=>{
+    const id = makeId();
+    const row = document.createElement('div');
+    row.className = 'item';
+    if(it.twoGap){
+      const id2 = makeId();
+      row.innerHTML = `<span class="item-num">${i+1}.</span><div class="item-body">
+        <div class="item-line">
+          <span>${it.q.split('___')[0]}</span>
+          <span class="inline-gap"><input type="text" id="${id}" placeholder="…" style="width:70px" autocomplete="off"></span>
+          <span>${it.q.split('___')[1]}</span>
+          <span class="inline-gap"><input type="text" id="${id2}" placeholder="…" style="width:90px" autocomplete="off"></span>
+          <span>${it.q.split('___')[2]||''}</span>
+          <button class="btn btn-check btn-sm" onclick="checkTwo('${id}','${id2}','${it.g1}','${it.g2}')">Проверить</button>
+          <span class="fb" id="fb-${id}"></span>
+        </div>
+      </div>`;
+    } else {
+      row.innerHTML = `<span class="item-num">${i+1}.</span><div class="item-body">
+        <label>${it.q}</label>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="${id}" placeholder="Введите ответ…" autocomplete="off">
+          <button class="btn btn-check btn-sm" onclick="checkTyped('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+          <span class="fb" id="fb-${id}"></span>
+        </div>
+      </div>`;
+    }
+    div.appendChild(row);
+    const inp = row.querySelector('input');
+    if(inp) inp.addEventListener('keydown', e=>{ if(e.key==='Enter') row.querySelector('.btn-check').click(); });
+  });
+  addSecActions(div, sec.items, 'typed', null);
+  container.appendChild(div);
+}
+
+function renderChoice(sec){
+  const div = document.createElement('div');
+  div.className = 'section';
+  div.innerHTML = `<h3>${sec.title}</h3>`;
+  sec.items.forEach((it, i)=>{
+    const name = 'q'+makeId();
+    const row = document.createElement('div');
+    row.className = 'item';
+    let optsHtml = it.opts.map((o,oi)=>`<label><input type="radio" name="${name}" value="${oi}" onchange="checkChoice(this,'${name}',${it.ans})"> ${o}</label>`).join('');
+    row.innerHTML = `<span class="item-num">${i+1}.</span><div class="item-body">
+      <div style="margin-bottom:4px;">${it.q}</div>
+      <div class="choices" id="choices-${name}">${optsHtml}</div>
+      <span class="fb" id="fb-${name}"></span>
+    </div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div, sec.items, 'choice', null);
+  container.appendChild(div);
+}
+
+function renderWordOrder(sec){
+  const div = document.createElement('div');
+  div.className = 'section';
+  div.innerHTML = `<h3>${sec.title}</h3><p style="font-size:.85rem;color:var(--muted);margin-bottom:10px;">Нажми на слово, чтобы добавить его в ответ. Нажми на слово в ответе, чтобы убрать.</p>`;
+  sec.items.forEach((it, i)=>{
+    const id = 'wo-'+makeId();
+    const row = document.createElement('div');
+    row.className = 'item';
+    row.style.flexDirection='column';
+    row.style.alignItems='flex-start';
+    const shuffled = [...it.words].sort(()=>Math.random()-.5);
+    row.innerHTML = `<div style="display:flex;gap:8px;margin-bottom:6px;"><span class="item-num">${i+1}.</span></div>
+      <div class="word-chips" id="chips-${id}">
+        ${shuffled.map(w=>`<span class="chip" onclick="addChip(this,'${id}')">${w}</span>`).join('')}
+      </div>
+      <div>Ответ: <div class="word-answer" id="ans-${id}"></div></div>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+        <button class="btn btn-check btn-sm" onclick="checkWO('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <button class="btn btn-reset btn-sm" onclick="resetWO('${id}')">↺</button>
+        <span class="fb" id="fb-${id}"></span>
+      </div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div, sec.items, 'word-order', null);
+  container.appendChild(div);
+}
+
+function addSecActions(div, items, type, extraData){
+  const bar = document.createElement('div');
+  bar.className = 'sec-actions';
+  bar.innerHTML = `<button class="btn btn-check btn-sm" onclick="checkAll(this)">✔ Проверить все</button>
+    <button class="btn btn-show btn-sm" onclick="showAll(this)">👁 Показать ответы</button>
+    <button class="btn btn-reset btn-sm" onclick="resetAll(this)">↺ Сбросить</button>`;
+  div.appendChild(bar);
+}
+
+// ─────────────────────────────────────────────
+//  CHECK FUNCTIONS
+// ─────────────────────────────────────────────
+function checkInline(id, ans){
+  const inp = document.getElementById(id);
+  const fb = document.getElementById('fb-'+id);
+  const ok = checkAns(inp.value, ans);
+  setItemResult(id, ok);
+  fb.textContent = ok ? '✓' : '✗';
+  fb.className = 'fb '+(ok?'ok':'err');
+  if(!ok){
+    let sb = fb.nextElementSibling;
+    if(!sb || !sb.classList.contains('show-ans')){
+      const btn = document.createElement('button');
+      btn.className='show-ans'; btn.textContent='Показать ответ';
+      btn.onclick=()=>{ inp.value=ans.split('||')[0]; fb.textContent=''; btn.remove(); };
+      fb.after(btn);
+    }
+  }
+}
+
+function checkTyped(id, ans){
+  checkInline(id, ans);
+}
+
+function checkTwo(id1, id2, ans1, ans2){
+  const fb = document.getElementById('fb-'+id1);
+  const ok = checkAns(document.getElementById(id1).value, ans1) && checkAns(document.getElementById(id2).value, ans2);
+  setItemResult(id1, ok);
+  fb.textContent=ok?'✓':'✗'; fb.className='fb '+(ok?'ok':'err');
+  if(!ok){
+    let sb=fb.nextElementSibling;
+    if(!sb||!sb.classList.contains('show-ans')){
+      const btn=document.createElement('button');
+      btn.className='show-ans'; btn.textContent='Показать ответ';
+      btn.onclick=()=>{ document.getElementById(id1).value=ans1; document.getElementById(id2).value=ans2; fb.textContent=''; btn.remove(); };
+      fb.after(btn);
+    }
+  }
+}
+
+function checkChoice(radio, name, correctIdx){
+  const fb = document.getElementById('fb-'+name);
+  const val = parseInt(radio.value);
+  const ok = val===correctIdx;
+  setItemResult(name, ok);
+  fb.textContent=ok?'✓ Верно!':'✗ Неверно'; fb.className='fb '+(ok?'ok':'err');
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.disabled=true);
+}
+
+function checkWO(id, ans){
+  const ansDiv = document.getElementById('ans-'+id);
+  const fb = document.getElementById('fb-'+id);
+  const user = Array.from(ansDiv.querySelectorAll('.chip')).map(c=>c.textContent).join(' ');
+  const ok = checkAns(user, ans);
+  setItemResult(id, ok);
+  fb.textContent=ok?'✓':'✗'; fb.className='fb '+(ok?'ok':'err');
+  if(!ok){
+    let sb=fb.nextElementSibling;
+    if(!sb||!sb.classList.contains('show-ans')){
+      const btn=document.createElement('button');
+      btn.className='show-ans'; btn.textContent='Показать ответ';
+      btn.onclick=()=>{ ansDiv.innerHTML=''; ansDiv.textContent=ans.split('||')[0]; fb.textContent=''; btn.remove(); };
+      fb.after(btn);
+    }
+  }
+}
+
+function addChip(chip, id){
+  const ansDiv = document.getElementById('ans-'+id);
+  const c = document.createElement('span');
+  c.className='chip'; c.textContent=chip.textContent;
+  c.onclick=()=>{ chip.style.visibility='visible'; c.remove(); };
+  ansDiv.appendChild(c);
+  chip.style.visibility='hidden';
+}
+
+function resetWO(id){
+  const ansDiv=document.getElementById('ans-'+id);
+  Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove());
+  document.querySelectorAll(`#chips-${id} .chip`).forEach(c=>c.style.visibility='visible');
+  const fb=document.getElementById('fb-'+id);
+  if(checked[id]===true) correct--;
+  if(checked[id]!==undefined){delete checked[id];}
+  updateCounter();
+  fb.textContent='';
+}
+
+// Section-level actions
+function checkAll(btn){
+  const sec = btn.closest('.section');
+  sec.querySelectorAll('.btn-check:not(.btn-sm[onclick^="checkAll"])').forEach(b=>{
+    if(b!==btn && b.textContent.trim()==='Проверить') b.click();
+  });
+}
+function showAll(btn){
+  const sec = btn.closest('.section');
+  sec.querySelectorAll('.show-ans').forEach(b=>b.click());
+}
+function resetAll(btn){
+  const sec = btn.closest('.section');
+  sec.querySelectorAll('input[type=text]').forEach(inp=>{
+    const id=inp.id; if(!id) return;
+    if(checked[id]===true) correct--;
+    if(checked[id]!==undefined) delete checked[id];
+    inp.value='';
+    const fb=document.getElementById('fb-'+id);
+    if(fb){fb.textContent=''; const sb=fb.nextElementSibling; if(sb&&sb.classList.contains('show-ans'))sb.remove();}
+  });
+  sec.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.checked=false; r.disabled=false;
+    const name=r.name;
+    const fb=document.getElementById('fb-'+name);
+    if(fb){fb.textContent='';}
+    if(checked[name]!==undefined){
+      if(checked[name]===true) correct--;
+      delete checked[name];
+    }
+  });
+  sec.querySelectorAll('.word-answer').forEach(ansDiv=>{
+    Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove());
+  });
+  sec.querySelectorAll('.word-chips .chip').forEach(c=>c.style.visibility='visible');
+  sec.querySelectorAll('.fb').forEach(f=>f.textContent='');
+  // re-scan for checked ids in this section
+  sec.querySelectorAll('input[type=text],input[type=radio]').forEach(inp=>{
+    const key=inp.id||inp.name;
+    if(key&&checked[key]!==undefined){
+      if(checked[key]===true) correct--;
+      delete checked[key];
+    }
+  });
+  updateCounter();
+}
+
+// ─────────────────────────────────────────────
+//  SPEAKING
+// ─────────────────────────────────────────────
+function renderSpeaking(){
+  const div = document.getElementById('speaking-items');
+  SPEAKING.forEach((q,i)=>{
+    const item=document.createElement('div');
+    item.className='item';
+    item.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label style="margin-bottom:4px;">${q}</label>
+      <textarea placeholder="Напиши свой ответ здесь…" rows="2"></textarea>
+    </div>`;
+    div.appendChild(item);
+  });
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+SECTIONS.forEach(sec=>{
+  if(sec.type==='inline') renderInline(sec);
+  else if(sec.type==='typed') renderTyped(sec);
+  else if(sec.type==='choice') renderChoice(sec);
+  else if(sec.type==='word-order') renderWordOrder(sec);
+});
+renderSpeaking();
+
+// Count total checkable items (excluding speaking)
+let totalItems = 0;
+SECTIONS.forEach(sec=>totalItems+=sec.items.length);
+total = totalItems;
+document.getElementById('hdr-sub').textContent =
+  SECTIONS.length+' разделов, '+totalItems+' заданий и раздел для речи';
+updateCounter();
+</script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Past Perfect – Practice</title>
+<style>
+  :root{--accent:#1e40af;--accent2:#1e3a8a;--ok:#16a34a;--err:#dc2626;--warn:#d97706;--bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
+  .page-header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px 22px;text-align:center;}
+  .page-header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;}
+  .page-header p{opacity:.88;margin-top:6px;font-size:.95rem;}
+  .container{max-width:860px;margin:0 auto;padding:20px 16px 100px;}
+  .verb-box{background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .verb-box h2{font-size:1rem;font-weight:700;color:#1e40af;margin-bottom:10px;}
+  .verb-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  .verb-table th{background:#dbeafe;color:#1e40af;padding:5px 8px;text-align:left;}
+  .verb-table td{padding:4px 8px;border-bottom:1px solid #bfdbfe;}
+  .verb-table tr:last-child td{border-bottom:none;}
+  .hint-box{background:#fefce8;border:1.5px solid #fde68a;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .hint-box h2{font-size:1rem;font-weight:700;color:#92400e;margin-bottom:8px;}
+  .hint-box table{border-collapse:collapse;width:100%;font-size:.88rem;}
+  .hint-box td{padding:3px 8px;}
+  .hint-box .formula{font-family:monospace;background:#fef3c7;border-radius:4px;padding:2px 6px;}
+  .hint-box .examples{margin-top:8px;font-size:.88rem;}
+  .hint-box .examples li{margin-left:18px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .section h3{font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:14px;border-bottom:2px solid var(--border);padding-bottom:8px;}
+  .item{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;flex-wrap:wrap;}
+  .item-num{min-width:26px;font-weight:700;color:var(--muted);padding-top:2px;}
+  .item-body{flex:1;min-width:200px;}
+  .item-body label{display:block;margin-bottom:4px;}
+  input[type=text]{border:1.5px solid var(--border);border-radius:7px;padding:5px 10px;font-size:.93rem;width:100%;max-width:320px;transition:border-color .2s;}
+  input[type=text]:focus{outline:none;border-color:var(--accent);}
+  .inline-gap{display:inline-block;}
+  .inline-gap input[type=text]{width:100px;max-width:130px;}
+  .item-line{margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .choices label{display:inline-flex;align-items:center;gap:5px;margin-right:12px;cursor:pointer;padding:4px 10px;border-radius:6px;border:1.5px solid var(--border);font-size:.9rem;transition:background .15s;}
+  .choices label:hover{background:#f1f5f9;}
+  .choices input[type=radio]{accent-color:var(--accent);}
+  .fb{font-size:.85rem;font-weight:600;margin-left:4px;}
+  .fb.ok{color:var(--ok);}
+  .fb.err{color:var(--err);}
+  .show-ans{font-size:.8rem;color:var(--warn);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:6px;}
+  .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:8px;border:none;font-size:.88rem;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s;}
+  .btn:hover{opacity:.88;transform:translateY(-1px);}
+  .btn-check{background:var(--accent);color:#fff;}
+  .btn-show{background:#f59e0b;color:#fff;}
+  .btn-reset{background:#e2e8f0;color:var(--text);}
+  .btn-sm{padding:5px 11px;font-size:.82rem;}
+  .sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;}
+  textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.9rem;resize:vertical;min-height:60px;}
+  textarea:focus{outline:none;border-color:var(--accent);}
+  #counter{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#fff;border-radius:50px;padding:10px 20px;font-weight:700;font-size:.95rem;box-shadow:0 4px 16px rgba(30,64,175,.35);z-index:999;}
+  .word-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+  .word-chips .chip{background:#dbeafe;color:#1e40af;border-radius:6px;padding:4px 10px;font-size:.88rem;cursor:pointer;user-select:none;border:1.5px solid #bfdbfe;}
+  .word-chips .chip:hover{background:#bfdbfe;}
+  .word-answer{min-height:34px;border:1.5px dashed var(--border);border-radius:7px;padding:4px 8px;display:flex;flex-wrap:wrap;gap:6px;}
+  .word-answer .chip{background:#d1fae5;color:#065f46;border-color:#6ee7b7;cursor:pointer;}
+  @media(max-width:600px){.page-header h1{font-size:1.4rem;}.btn{padding:6px 12px;font-size:.82rem;}input[type=text]{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>Past Perfect — Practice</h1>
+  <p id="hdr-sub">Загрузка…</p>
+</div>
+<div class="container">
+
+<div class="verb-box">
+  <h2>📋 Глаголы этого листа</h2>
+  <table class="verb-table">
+    <tr><th>Глагол</th><th>V1 (base)</th><th>V2 (Past Simple)</th><th>V3 (Past Participle)</th></tr>
+    <tr><td>play</td><td>play</td><td>played</td><td>played</td></tr>
+    <tr><td>read</td><td>read</td><td>read</td><td>read</td></tr>
+    <tr><td>write</td><td>write</td><td>wrote</td><td>written</td></tr>
+    <tr><td>watch</td><td>watch</td><td>watched</td><td>watched</td></tr>
+    <tr><td>cook</td><td>cook</td><td>cooked</td><td>cooked</td></tr>
+    <tr><td>eat</td><td>eat</td><td>ate</td><td>eaten</td></tr>
+    <tr><td>drink</td><td>drink</td><td>drank</td><td>drunk</td></tr>
+    <tr><td>run</td><td>run</td><td>ran</td><td>run</td></tr>
+    <tr><td>swim</td><td>swim</td><td>swam</td><td>swum</td></tr>
+    <tr><td>sleep</td><td>sleep</td><td>slept</td><td>slept</td></tr>
+    <tr><td>study</td><td>study</td><td>studied</td><td>studied</td></tr>
+    <tr><td>listen</td><td>listen</td><td>listened</td><td>listened</td></tr>
+    <tr><td>clean</td><td>clean</td><td>cleaned</td><td>cleaned</td></tr>
+    <tr><td>help</td><td>help</td><td>helped</td><td>helped</td></tr>
+    <tr><td>talk</td><td>talk</td><td>talked</td><td>talked</td></tr>
+  </table>
+</div>
+
+<div class="hint-box">
+  <h2>⚡ Подсказка на 1 минуту — Past Perfect</h2>
+  <table>
+    <tr><td>✅ (+)</td><td class="formula">Subject + had + V3</td></tr>
+    <tr><td>❌ (−)</td><td class="formula">Subject + had + not + V3 (hadn't)</td></tr>
+    <tr><td>❓ (?)</td><td class="formula">Had + subject + V3?</td></tr>
+  </table>
+  <div class="examples">
+    <b>Маркеры времени:</b> before, after, by the time, already, when, as soon as<br>
+    <ul>
+      <li>She <b>had already eaten</b> before he arrived. &nbsp;→&nbsp; had + V3</li>
+      <li>They <b>hadn't studied</b> before the exam.</li>
+      <li><b>Had</b> he <b>read</b> the book before the film?</li>
+    </ul>
+  </div>
+</div>
+
+<div id="sections-container"></div>
+
+<div class="section" id="speaking-section">
+  <h3>🗣️ Расскажи про себя</h3>
+  <p style="margin-bottom:12px;color:var(--muted);font-size:.9rem;">Ответь на вопросы своими словами. Это упражнение не проверяется автоматически.</p>
+  <div id="speaking-items"></div>
+  <div style="margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;font-size:.88rem;">
+    <b>Пример ответа:</b> I <b>had already eaten</b> breakfast before I came to school. I <b>hadn't studied</b> English before I started this course, but I <b>had listened</b> to some songs in English.
+  </div>
+</div>
+
+</div>
+<div id="counter">✅ 0 / 0</div>
+
+<script>
+function norm(s){
+  if(!s)return '';
+  s=s.toString().toLowerCase().trim();
+  s=s.replace(/[\u2018\u2019\u201A\u201B]/g,"'");
+  s=s.replace(/[.,!?;:]/g,'');
+  const exp={"wasn't":"was not","weren't":"were not","isn't":"is not","aren't":"are not",
+    "didn't":"did not","doesn't":"does not","don't":"do not",
+    "hasn't":"has not","haven't":"have not","hadn't":"had not","won't":"will not",
+    "i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
+    "he's":"he is","she's":"she is","what's":"what is",
+    "i've":"i have","you've":"you have","we've":"we have","they've":"they have",
+    "i'd":"i had","he'd":"he had","she'd":"she had",
+    "i'll":"i will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will"};
+  for(const [k,v] of Object.entries(exp))s=s.replace(new RegExp('\\b'+k+'\\b','g'),v);
+  return s.replace(/\s+/g,' ').trim();
+}
+function checkAns(u,a){return a.split('||').map(norm).some(x=>x===norm(u));}
+let total=0,correct=0;const checked={};
+function updateCounter(){document.getElementById('counter').textContent='✅ '+correct+' / '+total;}
+function setItemResult(id,ok){if(checked[id]===ok)return;if(checked[id]===true)correct--;if(ok)correct++;checked[id]=ok;updateCounter();}
+
+const SECTIONS=[
+{title:"1. Вставь «had» или «hadn't»",type:"inline",items:[
+  {text:"She ___ already eaten before he arrived.",ans:"had"},
+  {text:"They ___ not studied before the test.",ans:"had"},
+  {text:"___ he read the book before the film?",ans:"Had"},
+  {text:"We ___ cleaned the house before the guests came.",ans:"had"},
+  {text:"___ Aibek swum before that day?",ans:"Had"},
+  {text:"I ___ not drunk tea before noon.",ans:"had"},
+  {text:"___ they eaten when you called?",ans:"Had"},
+  {text:"She ___ written the letter before lunch.",ans:"had"},
+  {text:"My mum ___ not cooked yet.",ans:"had"},
+  {text:"___ Nurlan run before the competition?",ans:"Had"},
+  {text:"The students ___ not listened to the instructions.",ans:"had"},
+  {text:"He ___ slept before we arrived.",ans:"had"},
+]},
+{title:"2. Напиши V3 (Past Participle форму)",type:"typed",items:[
+  {q:"play → ___",ans:"played"},
+  {q:"read → ___",ans:"read"},
+  {q:"write → ___",ans:"written"},
+  {q:"watch → ___",ans:"watched"},
+  {q:"cook → ___",ans:"cooked"},
+  {q:"eat → ___",ans:"eaten"},
+  {q:"drink → ___",ans:"drunk"},
+  {q:"run → ___",ans:"run"},
+  {q:"swim → ___",ans:"swum"},
+  {q:"sleep → ___",ans:"slept"},
+  {q:"study → ___",ans:"studied"},
+  {q:"listen → ___",ans:"listened"},
+  {q:"clean → ___",ans:"cleaned"},
+  {q:"help → ___",ans:"helped"},
+  {q:"talk → ___",ans:"talked"},
+]},
+{title:"3. Раскрой скобки (Past Perfect)",type:"typed",items:[
+  {q:"She ___ (already / eat) before he arrived.",ans:"had already eaten"},
+  {q:"They ___ (not / study) before the exam.",ans:"had not studied||hadn't studied"},
+  {q:"___ he ___ (read) the book before the film?",ans:"had he read"},
+  {q:"My mum ___ (cook) dinner before we got home.",ans:"had cooked"},
+  {q:"We ___ (not / watch) that film before.",ans:"had not watched||hadn't watched"},
+  {q:"___ Aibek ___ (swim) before that day?",ans:"had aibek swum"},
+  {q:"They ___ (drink) tea before the lesson started.",ans:"had drunk"},
+  {q:"Nurlan ___ (not / study) before the test.",ans:"had not studied||hadn't studied"},
+  {q:"She ___ (listen) to the song before.",ans:"had listened"},
+  {q:"___ you ___ (help) before they asked?",ans:"had you helped"},
+  {q:"Aibek ___ (read) the chapter before class.",ans:"had read"},
+  {q:"My friends ___ (not / sleep) well before the trip.",ans:"had not slept||hadn't slept"},
+  {q:"He ___ (clean) his room before she arrived.",ans:"had cleaned"},
+  {q:"I ___ (write) in my diary before bed.",ans:"had written"},
+  {q:"___ she ___ (talk) to him before the meeting?",ans:"had she talked"},
+  {q:"We ___ (eat) before the film.",ans:"had eaten"},
+  {q:"She ___ (not / run) before.",ans:"had not run||hadn't run"},
+  {q:"They ___ (study) all night before the exam.",ans:"had studied"},
+  {q:"He ___ (not / drink) water all day.",ans:"had not drunk||hadn't drunk"},
+  {q:"My parents ___ (watch) the film before.",ans:"had watched"},
+]},
+{title:"4. Множественный выбор",type:"choice",items:[
+  {q:"She ___ already eaten before he arrived.",opts:["has","have","had","did"],ans:2},
+  {q:"They ___ not studied before the test.",opts:["have","has","did","had"],ans:3},
+  {q:"___ he read the book before the film?",opts:["Did","Has","Had","Was"],ans:2},
+  {q:"My mum had ___ dinner before we got home.",opts:["cook","cooks","cooked","cooking"],ans:2},
+  {q:"We hadn't ___ that film before.",opts:["watch","watched","watches","watching"],ans:0},
+  {q:"___ Aibek swum before that day?",opts:["Did","Has","Had","Was"],ans:2},
+  {q:"They had ___ tea before the lesson started.",opts:["drink","drank","drunk","drinking"],ans:2},
+  {q:"She had ___ the letter before lunch.",opts:["write","wrote","written","writes"],ans:2},
+  {q:"The students hadn't ___ to the instructions.",opts:["listen","listened","listens","listening"],ans:0},
+  {q:"He had ___ before we arrived.",opts:["sleep","slept","sleeps","sleeping"],ans:1},
+  {q:"___ you helped before they asked?",opts:["Did","Has","Had","Were"],ans:2},
+  {q:"I had ___ in my diary before bed.",opts:["write","wrote","written","writes"],ans:2},
+]},
+{title:"5. Before / After — выбери правильное время",type:"typed",items:[
+  {q:"By the time she arrived, he ___ (eat) dinner.",ans:"had eaten"},
+  {q:"After they ___ (study), they watched TV.",ans:"had studied"},
+  {q:"She ___ (cook) before he cleaned the kitchen.",ans:"had cooked"},
+  {q:"Before I ___ (read) the book, I watched the film.",ans:"read"},
+  {q:"By the time we got there, Aibek ___ (run) already.",ans:"had already run||had run already"},
+  {q:"After she ___ (listen) to the song, she smiled.",ans:"had listened"},
+  {q:"Before he ___ (swim), he ate lunch.",ans:"swam"},
+  {q:"They ___ (drink) tea before the lesson started.",ans:"had drunk"},
+  {q:"After my mum ___ (clean), we played games.",ans:"had cleaned"},
+  {q:"Before Nurlan ___ (talk) to the teacher, he was nervous.",ans:"talked"},
+]},
+{title:"6. Утверждение / Отрицание / Вопрос",type:"typed",items:[
+  {q:"(+) She / already / eat / before he arrived",ans:"she had already eaten before he arrived"},
+  {q:"(−) They / study / before the exam",ans:"they hadn't studied before the exam||they had not studied before the exam"},
+  {q:"(?) He / read / the book / before the film",ans:"had he read the book before the film"},
+  {q:"(+) My mum / cook / dinner / before we got home",ans:"my mum had cooked dinner before we got home"},
+  {q:"(−) We / watch / that film / before",ans:"we hadn't watched that film before||we had not watched that film before"},
+  {q:"(?) Aibek / swim / before that day",ans:"had aibek swum before that day"},
+  {q:"(+) They / drink / tea / before the lesson",ans:"they had drunk tea before the lesson"},
+  {q:"(−) She / run / before",ans:"she hadn't run before||she had not run before"},
+  {q:"(?) You / help / before they asked",ans:"had you helped before they asked"},
+  {q:"(+) He / clean / his room / before she arrived",ans:"he had cleaned his room before she arrived"},
+  {q:"(−) My friends / sleep / well / before the trip",ans:"my friends hadn't slept well before the trip||my friends had not slept well before the trip"},
+  {q:"(?) She / talk / to him / before the meeting",ans:"had she talked to him before the meeting"},
+  {q:"(+) I / write / in my diary / before bed",ans:"i had written in my diary before bed"},
+  {q:"(−) Nurlan / study / before the test",ans:"nurlan hadn't studied before the test||nurlan had not studied before the test"},
+  {q:"(?) We / eat / before the film",ans:"had we eaten before the film"},
+]},
+{title:"7. Краткие ответы",type:"typed",items:[
+  {q:"Had she eaten before he arrived? (Yes)",ans:"yes she had"},
+  {q:"Had they studied before the exam? (No)",ans:"no they hadn't||no they had not"},
+  {q:"Had Nurlan run before the competition? (Yes)",ans:"yes he had"},
+  {q:"Had you read that book before? (No)",ans:"no i hadn't||no i had not"},
+  {q:"Had your mum cooked dinner? (Yes)",ans:"yes she had"},
+  {q:"Had we watched that film before? (No)",ans:"no we hadn't||no we had not"},
+  {q:"Had he cleaned his room? (Yes)",ans:"yes he had"},
+  {q:"Had the students listened carefully? (Yes)",ans:"yes they had"},
+  {q:"Had Aibek swum before that day? (No)",ans:"no he hadn't||no he had not"},
+  {q:"Had they drunk tea before the lesson? (Yes)",ans:"yes they had"},
+]},
+{title:"8. Преврати в отрицание",type:"typed",items:[
+  {q:"She had eaten dinner before he arrived.",ans:"she hadn't eaten dinner before he arrived||she had not eaten dinner before he arrived"},
+  {q:"They had studied before the exam.",ans:"they hadn't studied before the exam||they had not studied before the exam"},
+  {q:"He had read the book before the film.",ans:"he hadn't read the book before the film||he had not read the book before the film"},
+  {q:"My mum had cooked dinner.",ans:"my mum hadn't cooked dinner||my mum had not cooked dinner"},
+  {q:"We had watched that film before.",ans:"we hadn't watched that film before||we had not watched that film before"},
+  {q:"She had written the letter before lunch.",ans:"she hadn't written the letter before lunch||she had not written the letter before lunch"},
+  {q:"Aibek had swum before that day.",ans:"aibek hadn't swum before that day||aibek had not swum before that day"},
+  {q:"The students had listened to the instructions.",ans:"the students hadn't listened to the instructions||the students had not listened to the instructions"},
+  {q:"I had slept before they arrived.",ans:"i hadn't slept before they arrived||i had not slept before they arrived"},
+  {q:"Nurlan had run before the competition.",ans:"nurlan hadn't run before the competition||nurlan had not run before the competition"},
+]},
+{title:"9. Составь вопрос",type:"typed",items:[
+  {q:"(Yes/No) she / eat / before he arrived",ans:"had she eaten before he arrived"},
+  {q:"(Yes/No) they / study / before the exam",ans:"had they studied before the exam"},
+  {q:"(Yes/No) Aibek / swim / before that day",ans:"had aibek swum before that day"},
+  {q:"(Wh: What) she / eat / before he arrived",ans:"what had she eaten before he arrived"},
+  {q:"(Wh: Where) he / run / before the competition",ans:"where had he run before the competition"},
+  {q:"(Yes/No) your mum / cook / dinner",ans:"had your mum cooked dinner"},
+  {q:"(Yes/No) you / read / that book / before",ans:"had you read that book before"},
+  {q:"(Wh: How long) she / sleep / before you called",ans:"how long had she slept before you called"},
+  {q:"(Yes/No) the students / listen / to the instructions",ans:"had the students listened to the instructions"},
+  {q:"(Wh: What) he / write / before class",ans:"what had he written before class"},
+  {q:"(Yes/No) we / eat / before the film",ans:"had we eaten before the film"},
+  {q:"(Wh: Who) ___ talked to him before the meeting",ans:"who had talked to him before the meeting"},
+]},
+{title:"10. Найди и исправь ошибку",type:"typed",items:[
+  {q:"She had already ate before he arrived.",ans:"she had already eaten before he arrived"},
+  {q:"They hadn't studied before the exam. ✓ or ✗? Write the correct sentence.",ans:"they hadn't studied before the exam||they had not studied before the exam"},
+  {q:"Had he readed the book before the film?",ans:"had he read the book before the film"},
+  {q:"My mum had cooken dinner before we got home.",ans:"my mum had cooked dinner before we got home"},
+  {q:"We hadn't watched that film before. ✓ or ✗?",ans:"we hadn't watched that film before||we had not watched that film before"},
+  {q:"She had written the letter before lunch. ✓ or ✗?",ans:"she had written the letter before lunch"},
+  {q:"Aibek had swimmed before that day.",ans:"aibek had swum before that day"},
+  {q:"The students hadn't listened to the instructions. ✓ or ✗?",ans:"the students hadn't listened to the instructions||the students had not listened to the instructions"},
+  {q:"He had sleeped before we arrived.",ans:"he had slept before we arrived"},
+  {q:"Had she runned before?",ans:"had she run before"},
+  {q:"They hadn't drank water all day.",ans:"they hadn't drunk water all day||they had not drunk water all day"},
+  {q:"I had writed in my diary before bed.",ans:"i had written in my diary before bed"},
+]},
+{title:"11. Переведи на английский (RU→EN)",type:"typed",items:[
+  {q:"Она уже поела до его прихода.",ans:"she had already eaten before he arrived"},
+  {q:"Они не учились перед экзаменом.",ans:"they hadn't studied before the exam||they had not studied before the exam"},
+  {q:"Он читал книгу до фильма?",ans:"had he read the book before the film"},
+  {q:"Моя мама приготовила ужин до нашего прихода.",ans:"my mum had cooked dinner before we got home"},
+  {q:"Мы не смотрели этот фильм раньше.",ans:"we hadn't watched that film before||we had not watched that film before"},
+  {q:"Айбек плавал раньше этого дня?",ans:"had aibek swum before that day"},
+  {q:"Они выпили чай до начала урока.",ans:"they had drunk tea before the lesson started"},
+  {q:"Нурлан не занимался перед контрольной.",ans:"nurlan hadn't studied before the test||nurlan had not studied before the test"},
+  {q:"Он убрал свою комнату до её прихода.",ans:"he had cleaned his room before she arrived"},
+  {q:"Я написала в дневнике до сна.",ans:"i had written in my diary before bed"},
+  {q:"К тому времени как мы пришли, он уже поел.",ans:"by the time we arrived he had already eaten"},
+  {q:"Она раньше не бегала.",ans:"she hadn't run before||she had not run before"},
+]},
+{title:"12. Восстанови порядок слов",type:"word-order",items:[
+  {words:["She","had","already","eaten","before","he","arrived"],ans:"she had already eaten before he arrived"},
+  {words:["they","hadn't","studied","before","the","exam"],ans:"they hadn't studied before the exam"},
+  {words:["Had","he","read","the","book","before","the","film"],ans:"had he read the book before the film"},
+  {words:["My","mum","had","cooked","dinner","before","we","got","home"],ans:"my mum had cooked dinner before we got home"},
+  {words:["Aibek","had","swum","before","that","day"],ans:"aibek had swum before that day"},
+  {words:["they","had","drunk","tea","before","the","lesson"],ans:"they had drunk tea before the lesson"},
+  {words:["Had","she","written","the","letter","before","lunch"],ans:"had she written the letter before lunch"},
+  {words:["he","hadn't","slept","before","we","arrived"],ans:"he hadn't slept before we arrived"},
+  {words:["Had","Nurlan","run","before","the","competition"],ans:"had nurlan run before the competition"},
+  {words:["I","had","written","in","my","diary","before","bed"],ans:"i had written in my diary before bed"},
+]},
+{title:"13. Мини-текст с пропусками",type:"typed",items:[
+  {q:"By the time Nurlan got to school, he ___ (eat) breakfast.",ans:"had eaten"},
+  {q:"His mum ___ (cook) eggs before he woke up.",ans:"had cooked"},
+  {q:"He ___ (not / drink) coffee before that day.",ans:"hadn't drunk||had not drunk"},
+  {q:"Before the test, Aibek ___ (study) all night.",ans:"had studied"},
+  {q:"She ___ (not / sleep) well before the trip.",ans:"hadn't slept||had not slept"},
+  {q:"By the time I called, they ___ (already / eat) dinner.",ans:"had already eaten"},
+  {q:"He ___ (clean) his room before his parents arrived.",ans:"had cleaned"},
+  {q:"She ___ (write) three letters before lunch.",ans:"had written"},
+]},
+{title:"14. Финальный тест (смешанный)",type:"choice",items:[
+  {q:"She ___ already eaten before he arrived.",opts:["has","have","had","did"],ans:2},
+  {q:"They hadn't ___ before the exam.",opts:["study","studies","studied","studying"],ans:0},
+  {q:"___ he read the book before the film?",opts:["Did","Has","Had","Was"],ans:2},
+  {q:"My mum had ___ dinner before we got home.",opts:["cook","cooks","cooked","cooking"],ans:2},
+  {q:"We hadn't ___ that film before.",opts:["watch","watched","watches","watching"],ans:0},
+  {q:"She had ___ the letter before lunch.",opts:["write","wrote","written","writes"],ans:2},
+  {q:"___ Aibek swum before that day?",opts:["Did","Has","Had","Was"],ans:2},
+  {q:"The students hadn't ___ to the instructions.",opts:["listen","listened","listens","listening"],ans:0},
+  {q:"He had ___ before we arrived.",opts:["sleep","slept","sleeps","sleeping"],ans:1},
+  {q:"I had ___ in my diary before bed.",opts:["write","wrote","written","writes"],ans:2},
+]}
+];
+
+const SPEAKING=[
+  "Had you ever swum in the sea before you were ten?",
+  "What had you eaten before you came to school today?",
+  "Had you studied English before you started this course?",
+  "What had you read before you went to sleep last night?",
+  "Had you ever helped someone cook dinner before?",
+  "Had you run or played sport before this week?",
+  "What had you cleaned before your parents came home?",
+  "Had you talked to anyone in English before today?"
+];
+
+let itemCount=0;const container=document.getElementById('sections-container');
+function makeId(){return 'item-'+(++itemCount);}
+function renderInline(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    const parts=it.text.split('___');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body"><div class="item-line">
+      <span>${parts[0]}</span><span class="inline-gap"><input type="text" id="${id}" placeholder="…" autocomplete="off"></span>
+      <span>${parts[1]||''}</span>
+      <button class="btn btn-check btn-sm" onclick="checkInline('${id}','${it.ans}')">Проверить</button>
+      <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderTyped(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label>${it.q}</label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="${id}" placeholder="Введите ответ…" autocomplete="off">
+        <button class="btn btn-check btn-sm" onclick="checkTyped('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderChoice(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const name='q'+makeId();const row=document.createElement('div');row.className='item';
+    let optsHtml=it.opts.map((o,oi)=>`<label><input type="radio" name="${name}" value="${oi}" onchange="checkChoice(this,'${name}',${it.ans})"> ${o}</label>`).join('');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <div style="margin-bottom:4px;">${it.q}</div>
+      <div class="choices" id="choices-${name}">${optsHtml}</div>
+      <span class="fb" id="fb-${name}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderWordOrder(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3><p style="font-size:.85rem;color:var(--muted);margin-bottom:10px;">Нажми на слово чтобы добавить в ответ. Нажми на слово в ответе чтобы убрать.</p>`;
+  sec.items.forEach((it,i)=>{
+    const id='wo-'+makeId();const row=document.createElement('div');row.className='item';
+    row.style.cssText='flex-direction:column;align-items:flex-start;';
+    const shuffled=[...it.words].sort(()=>Math.random()-.5);
+    row.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:6px;"><span class="item-num">${i+1}.</span></div>
+      <div class="word-chips" id="chips-${id}">${shuffled.map(w=>`<span class="chip" onclick="addChip(this,'${id}')">${w}</span>`).join('')}</div>
+      <div>Ответ: <div class="word-answer" id="ans-${id}"></div></div>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+        <button class="btn btn-check btn-sm" onclick="checkWO('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <button class="btn btn-reset btn-sm" onclick="resetWO('${id}')">↺</button>
+        <span class="fb" id="fb-${id}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function addSecActions(div){
+  const bar=document.createElement('div');bar.className='sec-actions';
+  bar.innerHTML=`<button class="btn btn-check btn-sm" onclick="checkAll(this)">✔ Проверить все</button>
+    <button class="btn btn-show btn-sm" onclick="showAll(this)">👁 Показать ответы</button>
+    <button class="btn btn-reset btn-sm" onclick="resetAll(this)">↺ Сбросить</button>`;
+  div.appendChild(bar);
+}
+function checkInline(id,ans){
+  const inp=document.getElementById(id);const fb=document.getElementById('fb-'+id);
+  const ok=checkAns(inp.value,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{inp.value=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function checkTyped(id,ans){checkInline(id,ans);}
+function checkChoice(radio,name,correctIdx){
+  const fb=document.getElementById('fb-'+name);const ok=parseInt(radio.value)===correctIdx;
+  setItemResult(name,ok);fb.textContent=ok?'✓ Верно!':'✗ Неверно';fb.className='fb '+(ok?'ok':'err');
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.disabled=true);
+}
+function checkWO(id,ans){
+  const ansDiv=document.getElementById('ans-'+id);const fb=document.getElementById('fb-'+id);
+  const user=Array.from(ansDiv.querySelectorAll('.chip')).map(c=>c.textContent).join(' ');
+  const ok=checkAns(user,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{ansDiv.innerHTML='';ansDiv.textContent=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function addChip(chip,id){
+  const ansDiv=document.getElementById('ans-'+id);const c=document.createElement('span');
+  c.className='chip';c.textContent=chip.textContent;
+  c.onclick=()=>{chip.style.visibility='visible';c.remove();};
+  ansDiv.appendChild(c);chip.style.visibility='hidden';
+}
+function resetWO(id){
+  const ansDiv=document.getElementById('ans-'+id);
+  Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove());
+  document.querySelectorAll(`#chips-${id} .chip`).forEach(c=>c.style.visibility='visible');
+  const fb=document.getElementById('fb-'+id);
+  if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+  updateCounter();fb.textContent='';
+}
+function checkAll(btn){const sec=btn.closest('.section');sec.querySelectorAll('.btn-check.btn-sm').forEach(b=>{if(b!==btn&&b.textContent.trim()==='Проверить')b.click();});}
+function showAll(btn){btn.closest('.section').querySelectorAll('.show-ans').forEach(b=>b.click());}
+function resetAll(btn){
+  const sec=btn.closest('.section');
+  sec.querySelectorAll('input[type=text]').forEach(inp=>{
+    const id=inp.id;if(!id)return;
+    if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+    inp.value='';const fb=document.getElementById('fb-'+id);
+    if(fb){fb.textContent='';const sb=fb.nextElementSibling;if(sb&&sb.classList.contains('show-ans'))sb.remove();}
+  });
+  sec.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.checked=false;r.disabled=false;const name=r.name;
+    const fb=document.getElementById('fb-'+name);if(fb)fb.textContent='';
+    if(checked[name]!==undefined){if(checked[name]===true)correct--;delete checked[name];}
+  });
+  sec.querySelectorAll('.word-answer').forEach(ansDiv=>Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove()));
+  sec.querySelectorAll('.word-chips .chip').forEach(c=>c.style.visibility='visible');
+  sec.querySelectorAll('.fb').forEach(f=>f.textContent='');
+  updateCounter();
+}
+function renderSpeaking(){
+  const div=document.getElementById('speaking-items');
+  SPEAKING.forEach((q,i)=>{
+    const item=document.createElement('div');item.className='item';
+    item.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label style="margin-bottom:4px;">${q}</label>
+      <textarea placeholder="Напиши свой ответ здесь…" rows="2"></textarea></div>`;
+    div.appendChild(item);
+  });
+}
+SECTIONS.forEach(sec=>{
+  if(sec.type==='inline')renderInline(sec);
+  else if(sec.type==='typed')renderTyped(sec);
+  else if(sec.type==='choice')renderChoice(sec);
+  else if(sec.type==='word-order')renderWordOrder(sec);
+});
+renderSpeaking();
+let totalItems=0;SECTIONS.forEach(s=>totalItems+=s.items.length);
+total=totalItems;
+document.getElementById('hdr-sub').textContent=SECTIONS.length+' разделов, '+totalItems+' заданий и раздел для речи';
+updateCounter();
+</script>
+</body>
+</html>

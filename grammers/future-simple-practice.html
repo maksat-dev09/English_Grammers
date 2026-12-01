@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Simple – Practice</title>
+<style>
+  :root{--accent:#0369a1;--accent2:#075985;--ok:#16a34a;--err:#dc2626;--warn:#d97706;--bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
+  .page-header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px 22px;text-align:center;}
+  .page-header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;}
+  .page-header p{opacity:.88;margin-top:6px;font-size:.95rem;}
+  .container{max-width:860px;margin:0 auto;padding:20px 16px 100px;}
+  .verb-box{background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .verb-box h2{font-size:1rem;font-weight:700;color:#0369a1;margin-bottom:10px;}
+  .verb-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  .verb-table th{background:#e0f2fe;color:#0369a1;padding:5px 8px;text-align:left;}
+  .verb-table td{padding:4px 8px;border-bottom:1px solid #bae6fd;}
+  .verb-table tr:last-child td{border-bottom:none;}
+  .hint-box{background:#fefce8;border:1.5px solid #fde68a;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .hint-box h2{font-size:1rem;font-weight:700;color:#92400e;margin-bottom:8px;}
+  .hint-box table{border-collapse:collapse;width:100%;font-size:.88rem;}
+  .hint-box td{padding:3px 8px;}
+  .hint-box .formula{font-family:monospace;background:#fef3c7;border-radius:4px;padding:2px 6px;}
+  .hint-box .examples{margin-top:8px;font-size:.88rem;}
+  .hint-box .examples li{margin-left:18px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .section h3{font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:14px;border-bottom:2px solid var(--border);padding-bottom:8px;}
+  .item{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;flex-wrap:wrap;}
+  .item-num{min-width:26px;font-weight:700;color:var(--muted);padding-top:2px;}
+  .item-body{flex:1;min-width:200px;}
+  .item-body label{display:block;margin-bottom:4px;}
+  input[type=text]{border:1.5px solid var(--border);border-radius:7px;padding:5px 10px;font-size:.93rem;width:100%;max-width:320px;transition:border-color .2s;}
+  input[type=text]:focus{outline:none;border-color:var(--accent);}
+  .inline-gap{display:inline-block;}
+  .inline-gap input[type=text]{width:100px;max-width:130px;}
+  .item-line{margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .choices label{display:inline-flex;align-items:center;gap:5px;margin-right:12px;cursor:pointer;padding:4px 10px;border-radius:6px;border:1.5px solid var(--border);font-size:.9rem;transition:background .15s;}
+  .choices label:hover{background:#f1f5f9;}
+  .choices input[type=radio]{accent-color:var(--accent);}
+  .fb{font-size:.85rem;font-weight:600;margin-left:4px;}
+  .fb.ok{color:var(--ok);}
+  .fb.err{color:var(--err);}
+  .show-ans{font-size:.8rem;color:var(--warn);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:6px;}
+  .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:8px;border:none;font-size:.88rem;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s;}
+  .btn:hover{opacity:.88;transform:translateY(-1px);}
+  .btn-check{background:var(--accent);color:#fff;}
+  .btn-show{background:#f59e0b;color:#fff;}
+  .btn-reset{background:#e2e8f0;color:var(--text);}
+  .btn-sm{padding:5px 11px;font-size:.82rem;}
+  .sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;}
+  textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.9rem;resize:vertical;min-height:60px;}
+  textarea:focus{outline:none;border-color:var(--accent);}
+  #counter{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#fff;border-radius:50px;padding:10px 20px;font-weight:700;font-size:.95rem;box-shadow:0 4px 16px rgba(3,105,161,.35);z-index:999;}
+  .word-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+  .word-chips .chip{background:#e0f2fe;color:#0369a1;border-radius:6px;padding:4px 10px;font-size:.88rem;cursor:pointer;user-select:none;border:1.5px solid #bae6fd;}
+  .word-chips .chip:hover{background:#bae6fd;}
+  .word-answer{min-height:34px;border:1.5px dashed var(--border);border-radius:7px;padding:4px 8px;display:flex;flex-wrap:wrap;gap:6px;}
+  .word-answer .chip{background:#d1fae5;color:#065f46;border-color:#6ee7b7;cursor:pointer;}
+  @media(max-width:600px){.page-header h1{font-size:1.4rem;}.btn{padding:6px 12px;font-size:.82rem;}input[type=text]{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>Future Simple — Practice</h1>
+  <p id="hdr-sub">Загрузка…</p>
+</div>
+<div class="container">
+
+<div class="verb-box">
+  <h2>📋 Глаголы этого листа</h2>
+  <table class="verb-table">
+    <tr><th>Глагол</th><th>V1 (base form — одинаково для всех лиц)</th></tr>
+    <tr><td>play</td><td>play</td></tr>
+    <tr><td>read</td><td>read</td></tr>
+    <tr><td>write</td><td>write</td></tr>
+    <tr><td>watch</td><td>watch</td></tr>
+    <tr><td>cook</td><td>cook</td></tr>
+    <tr><td>eat</td><td>eat</td></tr>
+    <tr><td>drink</td><td>drink</td></tr>
+    <tr><td>run</td><td>run</td></tr>
+    <tr><td>swim</td><td>swim</td></tr>
+    <tr><td>sleep</td><td>sleep</td></tr>
+    <tr><td>study</td><td>study</td></tr>
+    <tr><td>listen</td><td>listen</td></tr>
+    <tr><td>clean</td><td>clean</td></tr>
+    <tr><td>help</td><td>help</td></tr>
+    <tr><td>talk</td><td>talk</td></tr>
+  </table>
+</div>
+
+<div class="hint-box">
+  <h2>⚡ Подсказка на 1 минуту — Future Simple</h2>
+  <table>
+    <tr><td>✅ (+)</td><td class="formula">Subject + will + V1</td></tr>
+    <tr><td>❌ (−)</td><td class="formula">Subject + will + not + V1 (won't)</td></tr>
+    <tr><td>❓ (?)</td><td class="formula">Will + subject + V1?</td></tr>
+  </table>
+  <div class="examples">
+    <b>Маркеры времени:</b> tomorrow, next week, soon, in the future, one day<br>
+    <ul>
+      <li>She <b>will play</b> tennis tomorrow. &nbsp;→&nbsp; will + V1</li>
+      <li>They <b>won't eat</b> meat. &nbsp;→&nbsp; will not + V1</li>
+      <li><b>Will</b> he <b>study</b> next week?</li>
+    </ul>
+  </div>
+</div>
+
+<div id="sections-container"></div>
+
+<div class="section" id="speaking-section">
+  <h3>🗣️ Расскажи про себя</h3>
+  <p style="margin-bottom:12px;color:var(--muted);font-size:.9rem;">Ответь на вопросы своими словами. Это упражнение не проверяется автоматически.</p>
+  <div id="speaking-items"></div>
+  <div style="margin-top:14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px;font-size:.88rem;">
+    <b>Пример ответа:</b> Tomorrow I <b>will study</b> English and <b>play</b> football. I <b>won't watch</b> TV. Next week I <b>will help</b> my mum cook dinner.
+  </div>
+</div>
+
+</div>
+<div id="counter">✅ 0 / 0</div>
+
+<script>
+function norm(s){
+  if(!s)return '';
+  s=s.toString().toLowerCase().trim();
+  s=s.replace(/[\u2018\u2019\u201A\u201B]/g,"'");
+  s=s.replace(/[.,!?;:]/g,'');
+  const exp={"wasn't":"was not","weren't":"were not","isn't":"is not","aren't":"are not",
+    "didn't":"did not","doesn't":"does not","don't":"do not",
+    "hasn't":"has not","haven't":"have not","hadn't":"had not","won't":"will not",
+    "i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
+    "he's":"he is","she's":"she is","what's":"what is",
+    "i've":"i have","you've":"you have","we've":"we have","they've":"they have",
+    "i'd":"i had","he'd":"he had","she'd":"she had",
+    "i'll":"i will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will"};
+  for(const [k,v] of Object.entries(exp))s=s.replace(new RegExp('\\b'+k+'\\b','g'),v);
+  return s.replace(/\s+/g,' ').trim();
+}
+function checkAns(u,a){return a.split('||').map(norm).some(x=>x===norm(u));}
+let total=0,correct=0;const checked={};
+function updateCounter(){document.getElementById('counter').textContent='✅ '+correct+' / '+total;}
+function setItemResult(id,ok){if(checked[id]===ok)return;if(checked[id]===true)correct--;if(ok)correct++;checked[id]=ok;updateCounter();}
+
+const SECTIONS=[
+{title:"1. Вставь «will» или «won't»",type:"inline",items:[
+  {text:"She ___ play tennis tomorrow.",ans:"will"},
+  {text:"They ___ not eat fast food next week.",ans:"will"},
+  {text:"___ he read the book soon?",ans:"Will"},
+  {text:"We ___ clean the house tomorrow.",ans:"will"},
+  {text:"___ Aibek swim next summer?",ans:"Will"},
+  {text:"I ___ not drink coffee tomorrow morning.",ans:"will"},
+  {text:"___ they eat before the film?",ans:"Will"},
+  {text:"She ___ write a letter tonight.",ans:"will"},
+  {text:"My mum ___ not cook tomorrow.",ans:"will"},
+  {text:"___ Nurlan run tomorrow morning?",ans:"Will"},
+  {text:"The students ___ not listen carefully.",ans:"will"},
+  {text:"He ___ sleep early tonight.",ans:"will"},
+]},
+{title:"2. Раскрой скобки (Future Simple)",type:"typed",items:[
+  {q:"She ___ (play) tennis tomorrow.",ans:"will play"},
+  {q:"They ___ (not / eat) fast food next week.",ans:"will not eat||won't eat"},
+  {q:"___ he ___ (read) the book soon?",ans:"will he read"},
+  {q:"My mum ___ (cook) dinner tomorrow.",ans:"will cook"},
+  {q:"We ___ (not / watch) TV tonight.",ans:"will not watch||won't watch"},
+  {q:"___ Aibek ___ (swim) next summer?",ans:"will aibek swim"},
+  {q:"They ___ (drink) tea after the lesson.",ans:"will drink"},
+  {q:"Nurlan ___ (not / study) tomorrow.",ans:"will not study||won't study"},
+  {q:"She ___ (listen) to music tonight.",ans:"will listen"},
+  {q:"___ you ___ (help) me tomorrow?",ans:"will you help"},
+  {q:"Aibek ___ (read) the book next week.",ans:"will read"},
+  {q:"My friends ___ (not / sleep) early tonight.",ans:"will not sleep||won't sleep"},
+  {q:"He ___ (clean) his room tomorrow.",ans:"will clean"},
+  {q:"I ___ (write) a letter tonight.",ans:"will write"},
+  {q:"___ she ___ (talk) to him tomorrow?",ans:"will she talk"},
+  {q:"We ___ (eat) together tomorrow.",ans:"will eat"},
+  {q:"She ___ (not / run) tomorrow.",ans:"will not run||won't run"},
+  {q:"They ___ (study) all night before the exam.",ans:"will study"},
+  {q:"He ___ (not / drink) coffee tomorrow.",ans:"will not drink||won't drink"},
+  {q:"My parents ___ (watch) the film tonight.",ans:"will watch"},
+]},
+{title:"3. Множественный выбор",type:"choice",items:[
+  {q:"She ___ play tennis tomorrow.",opts:["plays","played","will play","playing"],ans:2},
+  {q:"They ___ not eat fast food next week.",opts:["do","did","will","are"],ans:2},
+  {q:"___ he read the book soon?",opts:["Do","Did","Will","Is"],ans:2},
+  {q:"My mum ___ cook dinner tomorrow.",opts:["cooks","cooked","will cook","cooking"],ans:2},
+  {q:"We ___ not watch TV tonight.",opts:["do","did","will","are"],ans:2},
+  {q:"Nurlan ___ very fast next race.",opts:["runs","ran","will run","running"],ans:2},
+  {q:"___ you help me tomorrow?",opts:["Does","Did","Will","Is"],ans:2},
+  {q:"She ___ not drink coffee tomorrow.",opts:["does","did","will","has"],ans:2},
+  {q:"The students ___ English hard next term.",opts:["studies","study","will study","studying"],ans:2},
+  {q:"Aibek ___ books next weekend.",opts:["reads","read","will read","reading"],ans:2},
+  {q:"I ___ eight hours tonight.",opts:["sleeps","sleep","will sleep","sleeping"],ans:2},
+  {q:"___ your parents cook at home tomorrow?",opts:["Does","Did","Will","Is"],ans:2},
+]},
+{title:"4. Утверждение / Отрицание / Вопрос",type:"typed",items:[
+  {q:"(+) He / play / tennis / tomorrow",ans:"he will play tennis tomorrow"},
+  {q:"(−) I / drink / coffee / tomorrow morning",ans:"i won't drink coffee tomorrow morning||i will not drink coffee tomorrow morning"},
+  {q:"(?) She / cook / dinner / tonight",ans:"will she cook dinner tonight"},
+  {q:"(+) We / listen / to music / after school",ans:"we will listen to music after school"},
+  {q:"(−) Nurlan / watch / TV / tonight",ans:"nurlan won't watch tv tonight||nurlan will not watch tv tonight"},
+  {q:"(?) They / swim / next summer",ans:"will they swim next summer"},
+  {q:"(+) My mum / clean / the house / tomorrow",ans:"my mum will clean the house tomorrow"},
+  {q:"(−) She / run / tomorrow morning",ans:"she won't run tomorrow morning||she will not run tomorrow morning"},
+  {q:"(?) He / read / that book / next week",ans:"will he read that book next week"},
+  {q:"(+) The students / study / hard / next term",ans:"the students will study hard next term"},
+  {q:"(−) Aibek / eat / breakfast / at home",ans:"aibek won't eat breakfast at home||aibek will not eat breakfast at home"},
+  {q:"(?) You / help / your parents / tomorrow",ans:"will you help your parents tomorrow"},
+  {q:"(+) She / write / in her diary / tonight",ans:"she will write in her diary tonight"},
+  {q:"(−) They / talk / in class",ans:"they won't talk in class||they will not talk in class"},
+  {q:"(?) He / sleep / early / tonight",ans:"will he sleep early tonight"},
+]},
+{title:"5. Will / Won't — предсказания и решения",type:"typed",items:[
+  {q:"I think she ___ (help) you. (предсказание)",ans:"will help"},
+  {q:"I ___ (not / eat) meat. It's my decision. (решение)",ans:"won't eat||will not eat"},
+  {q:"He ___ (study) all night, I'm sure. (предсказание)",ans:"will study"},
+  {q:"She ___ (not / talk) to him again. (решение)",ans:"won't talk||will not talk"},
+  {q:"It's cold. I ___ (drink) hot tea. (решение)",ans:"will drink"},
+  {q:"I think they ___ (run) the race next year. (предсказание)",ans:"will run"},
+  {q:"I ___ (not / watch) that film. (решение)",ans:"won't watch||will not watch"},
+  {q:"She ___ (write) to us soon, I'm sure. (предсказание)",ans:"will write"},
+  {q:"I'm tired. I ___ (sleep) early tonight. (решение)",ans:"will sleep"},
+  {q:"I don't think he ___ (swim) in winter. (предсказание)",ans:"won't swim||will not swim"},
+]},
+{title:"6. Краткие ответы",type:"typed",items:[
+  {q:"Will she eat lunch at school? (Yes)",ans:"yes she will"},
+  {q:"Will they swim next week? (No)",ans:"no they won't||no they will not"},
+  {q:"Will Nurlan cook dinner? (Yes)",ans:"yes he will"},
+  {q:"Will you read tonight? (No)",ans:"no i won't||no i will not"},
+  {q:"Will your mum clean the house? (Yes)",ans:"yes she will"},
+  {q:"Will we study on Sunday? (No)",ans:"no we won't||no we will not"},
+  {q:"Will he run tomorrow? (Yes)",ans:"yes he will"},
+  {q:"Will the students listen carefully? (Yes)",ans:"yes they will"},
+  {q:"Will Aibek write his essay? (No)",ans:"no he won't||no he will not"},
+  {q:"Will they watch a film tonight? (Yes)",ans:"yes they will"},
+]},
+{title:"7. Преврати в отрицание",type:"typed",items:[
+  {q:"She will play tennis tomorrow.",ans:"she won't play tennis tomorrow||she will not play tennis tomorrow"},
+  {q:"They will drink juice this morning.",ans:"they won't drink juice this morning||they will not drink juice this morning"},
+  {q:"He will cook breakfast on Sunday.",ans:"he won't cook breakfast on sunday||he will not cook breakfast on sunday"},
+  {q:"We will watch TV tonight.",ans:"we won't watch tv tonight||we will not watch tv tonight"},
+  {q:"Aibek will read the book next week.",ans:"aibek won't read the book next week||aibek will not read the book next week"},
+  {q:"My sister will run every morning.",ans:"my sister won't run every morning||my sister will not run every morning"},
+  {q:"The students will study hard.",ans:"the students won't study hard||the students will not study hard"},
+  {q:"She will listen to podcasts.",ans:"she won't listen to podcasts||she will not listen to podcasts"},
+  {q:"I will eat breakfast early.",ans:"i won't eat breakfast early||i will not eat breakfast early"},
+  {q:"They will clean their rooms.",ans:"they won't clean their rooms||they will not clean their rooms"},
+]},
+{title:"8. Составь вопрос",type:"typed",items:[
+  {q:"(Yes/No) she / drink / coffee / tomorrow",ans:"will she drink coffee tomorrow"},
+  {q:"(Yes/No) they / play / football / next Saturday",ans:"will they play football next saturday"},
+  {q:"(Yes/No) Nurlan / help / his mum",ans:"will nurlan help his mum"},
+  {q:"(Wh: What) she / eat / for breakfast",ans:"what will she eat for breakfast"},
+  {q:"(Wh: Where) he / run / tomorrow",ans:"where will he run tomorrow"},
+  {q:"(Wh: When) they / study / English",ans:"when will they study english"},
+  {q:"(Yes/No) you / swim / next summer",ans:"will you swim next summer"},
+  {q:"(Wh: Who) ___ read that book next week",ans:"who will read that book next week"},
+  {q:"(Wh: How long) she / clean / the kitchen",ans:"how long will she clean the kitchen"},
+  {q:"(Yes/No) your parents / watch / TV / tonight",ans:"will your parents watch tv tonight"},
+  {q:"(Wh: What) he / write / in his notebook",ans:"what will he write in his notebook"},
+  {q:"(Wh: Why) Aibek / talk / to the teacher",ans:"why will aibek talk to the teacher"},
+]},
+{title:"9. Найди и исправь ошибку",type:"typed",items:[
+  {q:"She will reads books tonight.",ans:"she will read books tonight"},
+  {q:"Will he swims next Saturday?",ans:"will he swim next saturday"},
+  {q:"They won't watched TV tonight.",ans:"they won't watch tv tonight||they will not watch tv tonight"},
+  {q:"He will plaied football tomorrow.",ans:"he will play football tomorrow"},
+  {q:"Will she cooks dinner tonight?",ans:"will she cook dinner tonight"},
+  {q:"We won't ate breakfast.",ans:"we won't eat breakfast||we will not eat breakfast"},
+  {q:"Will she runned every morning?",ans:"will she run every morning"},
+  {q:"My mum won't cleaned the house.",ans:"my mum won't clean the house||my mum will not clean the house"},
+  {q:"He will studyed very hard next term.",ans:"he will study very hard next term"},
+  {q:"Will they listened to music?",ans:"will they listen to music"},
+  {q:"She will writed in her diary tonight.",ans:"she will write in her diary tonight"},
+  {q:"My friends won't helped me.",ans:"my friends won't help me||my friends will not help me"},
+]},
+{title:"10. Переведи на английский (RU→EN)",type:"typed",items:[
+  {q:"Она выпьет чай завтра.",ans:"she will drink tea tomorrow"},
+  {q:"Они не будут смотреть телевизор сегодня вечером.",ans:"they won't watch tv tonight||they will not watch tv tonight"},
+  {q:"Ты поможешь родителям завтра?",ans:"will you help your parents tomorrow"},
+  {q:"Он не будет бегать завтра утром.",ans:"he won't run tomorrow morning||he will not run tomorrow morning"},
+  {q:"Мы будем изучать английский на следующей неделе.",ans:"we will study english next week"},
+  {q:"Нурлан будет плавать в следующем году.",ans:"nurlan will swim next year"},
+  {q:"Моя мама приготовит ужин завтра.",ans:"my mum will cook dinner tomorrow||my mom will cook dinner tomorrow"},
+  {q:"Он будет читать книги на следующей неделе?",ans:"will he read books next week"},
+  {q:"Дети не будут есть мясо.",ans:"the children won't eat meat||the children will not eat meat"},
+  {q:"Айбек напишет письмо завтра ночью.",ans:"aibek will write a letter tomorrow night"},
+  {q:"Они уберут комнаты в субботу.",ans:"they will clean their rooms on saturday"},
+  {q:"Ты будешь слушать музыку завтра?",ans:"will you listen to music tomorrow"},
+]},
+{title:"11. Восстанови порядок слов",type:"word-order",items:[
+  {words:["She","will","read","tonight","a","book"],ans:"she will read a book tonight"},
+  {words:["will","they","football","play","next","Saturday"],ans:"will they play football next saturday"},
+  {words:["won't","cook","dinner","he","tomorrow"],ans:"he won't cook dinner tomorrow"},
+  {words:["my","mum","will","clean","the","kitchen","tomorrow"],ans:"my mum will clean the kitchen tomorrow"},
+  {words:["will","she","swim","next","summer"],ans:"will she swim next summer"},
+  {words:["they","will","never","eat","fast","food"],ans:"they will never eat fast food"},
+  {words:["Aibek","will","study","hard","next","term"],ans:"aibek will study hard next term"},
+  {words:["will","your","parents","help","you"],ans:"will your parents help you"},
+  {words:["he","won't","run","tomorrow"],ans:"he won't run tomorrow"},
+  {words:["Nurlan","will","listen","to","music","after","school"],ans:"nurlan will listen to music after school"},
+]},
+{title:"12. Маркеры времени (вставь подходящий маркер)",type:"typed",items:[
+  {q:"She will eat breakfast at 7 am ___. (завтра)",ans:"tomorrow"},
+  {q:"We will play football ___ Saturday. (в следующую)",ans:"next"},
+  {q:"He ___ drink coffee. (не будет)",ans:"won't"},
+  {q:"They will watch TV ___ night. (сегодня)",ans:"tonight"},
+  {q:"Aibek will swim ___ summer. (следующим)",ans:"next"},
+  {q:"My mum will cook dinner ___ hours. (через два)",ans:"in two"},
+  {q:"She will listen to music ___ evening. (сегодня вечером)",ans:"tonight||this evening"},
+  {q:"___ he run tomorrow morning? (вопрос в будущем)",ans:"will"},
+]},
+{title:"13. Мини-текст с пропусками",type:"typed",items:[
+  {q:"Tomorrow Nurlan ___ (wake up) at 7.",ans:"will wake up"},
+  {q:"He ___ (eat) breakfast with his family.",ans:"will eat"},
+  {q:"His mum ___ (cook) eggs.",ans:"will cook"},
+  {q:"Nurlan ___ (not / drink) tea; he ___ (drink) water. [first gap]",ans:"won't drink||will not drink"},
+  {q:"Nurlan ___ (not / drink) tea; he ___ (drink) water. [second gap]",ans:"will drink"},
+  {q:"After breakfast he ___ (run) for thirty minutes.",ans:"will run"},
+  {q:"Then he ___ (read) the news on his phone.",ans:"will read"},
+  {q:"In the evening he ___ (help) his mum clean the kitchen.",ans:"will help"},
+]},
+{title:"14. Финальный тест (смешанный)",type:"choice",items:[
+  {q:"My sister ___ tennis tomorrow.",opts:["play","plays","will play","playing"],ans:2},
+  {q:"___ they drink coffee tomorrow morning?",opts:["Does","Are","Will","Was"],ans:2},
+  {q:"He ___ not eat vegetables next week.",opts:["do","does","will","have"],ans:2},
+  {q:"The students ___ hard next term.",opts:["studies","study","will study","studying"],ans:2},
+  {q:"She ___ her room tomorrow.",opts:["clean","cleans","will clean","cleaning"],ans:2},
+  {q:"___ Aibek swim next summer?",opts:["Do","Are","Will","Is"],ans:2},
+  {q:"They ___ a film tonight.",opts:["watches","watch","will watch","watching"],ans:2},
+  {q:"My mum ___ not help tomorrow.",opts:["do","does","will","has"],ans:2},
+  {q:"I ___ books before bed tonight.",opts:["reads","will read","reading","readed"],ans:1},
+  {q:"___ she run tomorrow morning?",opts:["Do","Are","Will","Is"],ans:2},
+]}
+];
+
+const SPEAKING=[
+  "What will you do tomorrow evening?",
+  "Will you help at home next weekend?",
+  "What will you eat for breakfast tomorrow?",
+  "Will you study tonight? What will you study?",
+  "Where will you swim or play sport next summer?",
+  "What will your best friend do next weekend?",
+  "Will you read any books next month?",
+  "What will your mum or dad cook for dinner tomorrow?"
+];
+
+let itemCount=0;const container=document.getElementById('sections-container');
+function makeId(){return 'item-'+(++itemCount);}
+function renderInline(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    const parts=it.text.split('___');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body"><div class="item-line">
+      <span>${parts[0]}</span><span class="inline-gap"><input type="text" id="${id}" placeholder="…" autocomplete="off"></span>
+      <span>${parts[1]||''}</span>
+      <button class="btn btn-check btn-sm" onclick="checkInline('${id}','${it.ans}')">Проверить</button>
+      <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderTyped(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label>${it.q}</label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="${id}" placeholder="Введите ответ…" autocomplete="off">
+        <button class="btn btn-check btn-sm" onclick="checkTyped('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderChoice(sec){
+  const div=document.createElement('div');div.className='section';div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const name='q'+makeId();const row=document.createElement('div');row.className='item';
+    let optsHtml=it.opts.map((o,oi)=>`<label><input type="radio" name="${name}" value="${oi}" onchange="checkChoice(this,'${name}',${it.ans})"> ${o}</label>`).join('');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <div style="margin-bottom:4px;">${it.q}</div>
+      <div class="choices" id="choices-${name}">${optsHtml}</div>
+      <span class="fb" id="fb-${name}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function renderWordOrder(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3><p style="font-size:.85rem;color:var(--muted);margin-bottom:10px;">Нажми на слово чтобы добавить в ответ. Нажми на слово в ответе чтобы убрать.</p>`;
+  sec.items.forEach((it,i)=>{
+    const id='wo-'+makeId();const row=document.createElement('div');row.className='item';
+    row.style.cssText='flex-direction:column;align-items:flex-start;';
+    const shuffled=[...it.words].sort(()=>Math.random()-.5);
+    row.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:6px;"><span class="item-num">${i+1}.</span></div>
+      <div class="word-chips" id="chips-${id}">${shuffled.map(w=>`<span class="chip" onclick="addChip(this,'${id}')">${w}</span>`).join('')}</div>
+      <div>Ответ: <div class="word-answer" id="ans-${id}"></div></div>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+        <button class="btn btn-check btn-sm" onclick="checkWO('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <button class="btn btn-reset btn-sm" onclick="resetWO('${id}')">↺</button>
+        <span class="fb" id="fb-${id}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+function addSecActions(div){
+  const bar=document.createElement('div');bar.className='sec-actions';
+  bar.innerHTML=`<button class="btn btn-check btn-sm" onclick="checkAll(this)">✔ Проверить все</button>
+    <button class="btn btn-show btn-sm" onclick="showAll(this)">👁 Показать ответы</button>
+    <button class="btn btn-reset btn-sm" onclick="resetAll(this)">↺ Сбросить</button>`;
+  div.appendChild(bar);
+}
+function checkInline(id,ans){
+  const inp=document.getElementById(id);const fb=document.getElementById('fb-'+id);
+  const ok=checkAns(inp.value,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{inp.value=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function checkTyped(id,ans){checkInline(id,ans);}
+function checkChoice(radio,name,correctIdx){
+  const fb=document.getElementById('fb-'+name);const ok=parseInt(radio.value)===correctIdx;
+  setItemResult(name,ok);fb.textContent=ok?'✓ Верно!':'✗ Неверно';fb.className='fb '+(ok?'ok':'err');
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.disabled=true);
+}
+function checkWO(id,ans){
+  const ansDiv=document.getElementById('ans-'+id);const fb=document.getElementById('fb-'+id);
+  const user=Array.from(ansDiv.querySelectorAll('.chip')).map(c=>c.textContent).join(' ');
+  const ok=checkAns(user,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{ansDiv.innerHTML='';ansDiv.textContent=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function addChip(chip,id){
+  const ansDiv=document.getElementById('ans-'+id);const c=document.createElement('span');
+  c.className='chip';c.textContent=chip.textContent;
+  c.onclick=()=>{chip.style.visibility='visible';c.remove();};
+  ansDiv.appendChild(c);chip.style.visibility='hidden';
+}
+function resetWO(id){
+  const ansDiv=document.getElementById('ans-'+id);
+  Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove());
+  document.querySelectorAll(`#chips-${id} .chip`).forEach(c=>c.style.visibility='visible');
+  const fb=document.getElementById('fb-'+id);
+  if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+  updateCounter();fb.textContent='';
+}
+function checkAll(btn){const sec=btn.closest('.section');sec.querySelectorAll('.btn-check.btn-sm').forEach(b=>{if(b!==btn&&b.textContent.trim()==='Проверить')b.click();});}
+function showAll(btn){btn.closest('.section').querySelectorAll('.show-ans').forEach(b=>b.click());}
+function resetAll(btn){
+  const sec=btn.closest('.section');
+  sec.querySelectorAll('input[type=text]').forEach(inp=>{
+    const id=inp.id;if(!id)return;
+    if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+    inp.value='';const fb=document.getElementById('fb-'+id);
+    if(fb){fb.textContent='';const sb=fb.nextElementSibling;if(sb&&sb.classList.contains('show-ans'))sb.remove();}
+  });
+  sec.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.checked=false;r.disabled=false;const name=r.name;
+    const fb=document.getElementById('fb-'+name);if(fb)fb.textContent='';
+    if(checked[name]!==undefined){if(checked[name]===true)correct--;delete checked[name];}
+  });
+  sec.querySelectorAll('.word-answer').forEach(ansDiv=>Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove()));
+  sec.querySelectorAll('.word-chips .chip').forEach(c=>c.style.visibility='visible');
+  sec.querySelectorAll('.fb').forEach(f=>f.textContent='');
+  updateCounter();
+}
+function renderSpeaking(){
+  const div=document.getElementById('speaking-items');
+  SPEAKING.forEach((q,i)=>{
+    const item=document.createElement('div');item.className='item';
+    item.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label style="margin-bottom:4px;">${q}</label>
+      <textarea placeholder="Напиши свой ответ здесь…" rows="2"></textarea></div>`;
+    div.appendChild(item);
+  });
+}
+SECTIONS.forEach(sec=>{
+  if(sec.type==='inline')renderInline(sec);
+  else if(sec.type==='typed')renderTyped(sec);
+  else if(sec.type==='choice')renderChoice(sec);
+  else if(sec.type==='word-order')renderWordOrder(sec);
+});
+renderSpeaking();
+let totalItems=0;SECTIONS.forEach(s=>totalItems+=s.items.length);
+total=totalItems;
+document.getElementById('hdr-sub').textContent=SECTIONS.length+' разделов, '+totalItems+' заданий и раздел для речи';
+updateCounter();
+</script>
+</body>
+</html>

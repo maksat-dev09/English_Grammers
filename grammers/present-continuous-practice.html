@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Continuous – Practice</title>
+<style>
+  :root{--accent:#0891b2;--accent2:#0e7490;--ok:#16a34a;--err:#dc2626;--warn:#d97706;--bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
+  .page-header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:28px 20px 22px;text-align:center;}
+  .page-header h1{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;}
+  .page-header p{opacity:.88;margin-top:6px;font-size:.95rem;}
+  .container{max-width:860px;margin:0 auto;padding:20px 16px 100px;}
+  .verb-box{background:#ecfeff;border:1.5px solid #a5f3fc;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .verb-box h2{font-size:1rem;font-weight:700;color:#0e7490;margin-bottom:10px;}
+  .verb-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+  .verb-table th{background:#cffafe;color:#0e7490;padding:5px 8px;text-align:left;}
+  .verb-table td{padding:4px 8px;border-bottom:1px solid #a5f3fc;}
+  .verb-table tr:last-child td{border-bottom:none;}
+  .hint-box{background:#fefce8;border:1.5px solid #fde68a;border-radius:12px;padding:16px;margin-bottom:20px;}
+  .hint-box h2{font-size:1rem;font-weight:700;color:#92400e;margin-bottom:8px;}
+  .hint-box table{border-collapse:collapse;width:100%;font-size:.88rem;}
+  .hint-box td{padding:3px 8px;}
+  .hint-box .formula{font-family:monospace;background:#fef3c7;border-radius:4px;padding:2px 6px;}
+  .hint-box .examples{margin-top:8px;font-size:.88rem;}
+  .hint-box .examples li{margin-left:18px;}
+  .section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .section h3{font-size:1.05rem;font-weight:700;color:var(--accent);margin-bottom:14px;border-bottom:2px solid var(--border);padding-bottom:8px;}
+  .item{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px;flex-wrap:wrap;}
+  .item-num{min-width:26px;font-weight:700;color:var(--muted);padding-top:2px;}
+  .item-body{flex:1;min-width:200px;}
+  .item-body label{display:block;margin-bottom:4px;}
+  input[type=text]{border:1.5px solid var(--border);border-radius:7px;padding:5px 10px;font-size:.93rem;width:100%;max-width:320px;transition:border-color .2s;}
+  input[type=text]:focus{outline:none;border-color:var(--accent);}
+  .inline-gap{display:inline-block;}
+  .inline-gap input[type=text]{width:120px;max-width:160px;}
+  .item-line{margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  .choices label{display:inline-flex;align-items:center;gap:5px;margin-right:12px;cursor:pointer;padding:4px 10px;border-radius:6px;border:1.5px solid var(--border);font-size:.9rem;transition:background .15s;}
+  .choices label:hover{background:#f1f5f9;}
+  .choices input[type=radio]{accent-color:var(--accent);}
+  .fb{font-size:.85rem;font-weight:600;margin-left:4px;}
+  .fb.ok{color:var(--ok);}
+  .fb.err{color:var(--err);}
+  .show-ans{font-size:.8rem;color:var(--warn);background:none;border:none;cursor:pointer;text-decoration:underline;margin-left:6px;}
+  .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;border-radius:8px;border:none;font-size:.88rem;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s;}
+  .btn:hover{opacity:.88;transform:translateY(-1px);}
+  .btn-check{background:var(--accent);color:#fff;}
+  .btn-show{background:#f59e0b;color:#fff;}
+  .btn-reset{background:#e2e8f0;color:var(--text);}
+  .btn-sm{padding:5px 11px;font-size:.82rem;}
+  .sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--border);padding-top:12px;}
+  textarea{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.9rem;resize:vertical;min-height:60px;}
+  textarea:focus{outline:none;border-color:var(--accent);}
+  #counter{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#fff;border-radius:50px;padding:10px 20px;font-weight:700;font-size:.95rem;box-shadow:0 4px 16px rgba(8,145,178,.35);z-index:999;}
+  .word-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+  .word-chips .chip{background:#cffafe;color:#0e7490;border-radius:6px;padding:4px 10px;font-size:.88rem;cursor:pointer;user-select:none;border:1.5px solid #a5f3fc;}
+  .word-chips .chip:hover{background:#a5f3fc;}
+  .word-answer{min-height:34px;border:1.5px dashed var(--border);border-radius:7px;padding:4px 8px;display:flex;flex-wrap:wrap;gap:6px;cursor:pointer;}
+  .word-answer .chip{background:#d1fae5;color:#065f46;border-color:#6ee7b7;cursor:pointer;}
+  @media(max-width:600px){.page-header h1{font-size:1.4rem;}.btn{padding:6px 12px;font-size:.82rem;}input[type=text]{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>Present Continuous — Practice</h1>
+  <p id="hdr-sub">Загрузка…</p>
+</div>
+<div class="container">
+
+<div class="verb-box">
+  <h2>📋 Глаголы этого листа</h2>
+  <table class="verb-table">
+    <tr><th>Глагол</th><th>V1 (base)</th><th>-ing форма</th></tr>
+    <tr><td>play</td><td>play</td><td>playing</td></tr>
+    <tr><td>read</td><td>read</td><td>reading</td></tr>
+    <tr><td>write</td><td>write</td><td>writing</td></tr>
+    <tr><td>watch</td><td>watch</td><td>watching</td></tr>
+    <tr><td>cook</td><td>cook</td><td>cooking</td></tr>
+    <tr><td>eat</td><td>eat</td><td>eating</td></tr>
+    <tr><td>drink</td><td>drink</td><td>drinking</td></tr>
+    <tr><td>run</td><td>run</td><td>running</td></tr>
+    <tr><td>swim</td><td>swim</td><td>swimming</td></tr>
+    <tr><td>sleep</td><td>sleep</td><td>sleeping</td></tr>
+    <tr><td>study</td><td>study</td><td>studying</td></tr>
+    <tr><td>listen</td><td>listen</td><td>listening</td></tr>
+    <tr><td>clean</td><td>clean</td><td>cleaning</td></tr>
+    <tr><td>help</td><td>help</td><td>helping</td></tr>
+    <tr><td>talk</td><td>talk</td><td>talking</td></tr>
+  </table>
+</div>
+
+<div class="hint-box">
+  <h2>⚡ Подсказка на 1 минуту — Present Continuous</h2>
+  <table>
+    <tr><td>✅ (+)</td><td class="formula">Subject + am/is/are + V-ing</td></tr>
+    <tr><td>❌ (−)</td><td class="formula">Subject + am/is/are + not + V-ing</td></tr>
+    <tr><td>❓ (?)</td><td class="formula">Am/Is/Are + subject + V-ing?</td></tr>
+  </table>
+  <div class="examples">
+    <b>Маркеры времени:</b> now, right now, at the moment, today, look!, listen!<br>
+    <ul>
+      <li>She <b>is reading</b> right now. &nbsp;→&nbsp; is + reading</li>
+      <li>They <b>are not watching</b> TV at the moment.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="sections-container"></div>
+
+<div class="section" id="speaking-section">
+  <h3>🗣️ Расскажи про себя</h3>
+  <p style="margin-bottom:12px;color:var(--muted);font-size:.9rem;">Ответь на вопросы своими словами. Это упражнение не проверяется автоматически.</p>
+  <div id="speaking-items"></div>
+  <div style="margin-top:14px;background:#ecfeff;border:1px solid #a5f3fc;border-radius:8px;padding:12px;font-size:.88rem;">
+    <b>Пример ответа:</b> Right now I <b>am studying</b> English. My mum <b>is cooking</b> dinner and my brother <b>is listening</b> to music. We <b>are not watching</b> TV at the moment.
+  </div>
+</div>
+
+</div>
+<div id="counter">✅ 0 / 0</div>
+
+<script>
+function norm(s){
+  if(!s) return '';
+  s=s.toString().toLowerCase().trim();
+  s=s.replace(/[\u2018\u2019\u201A\u201B]/g,"'");
+  s=s.replace(/[.,!?;:]/g,'');
+  const exp={"isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not",
+    "doesn't":"does not","don't":"do not","didn't":"did not",
+    "hasn't":"has not","haven't":"have not","hadn't":"had not",
+    "won't":"will not","i'm":"i am","you're":"you are","we're":"we are","they're":"they are",
+    "he's":"he is","she's":"she is","it's":"it is","what's":"what is","that's":"that is",
+    "i've":"i have","you've":"you have","we've":"we have","they've":"they have",
+    "i'd":"i had","he'd":"he had","she'd":"she had",
+    "i'll":"i will","he'll":"he will","she'll":"she will","we'll":"we will","they'll":"they will"};
+  for(const [k,v] of Object.entries(exp)) s=s.replace(new RegExp('\\b'+k+'\\b','g'),v);
+  return s.replace(/\s+/g,' ').trim();
+}
+function checkAns(u,a){return a.split('||').map(norm).some(x=>x===norm(u));}
+
+let total=0,correct=0;
+const checked={};
+function updateCounter(){document.getElementById('counter').textContent='✅ '+correct+' / '+total;}
+function setItemResult(id,ok){
+  if(checked[id]===ok)return;
+  if(checked[id]===true)correct--;
+  if(ok)correct++;
+  checked[id]=ok;
+  updateCounter();
+}
+
+const SECTIONS=[
+{title:"1. Выбери вспомогательный глагол (am / is / are)",type:"inline",items:[
+  {text:"She ___ not eating right now.",ans:"is"},
+  {text:"They ___ swimming at the moment.",ans:"are"},
+  {text:"___ he reading a book?",ans:"Is"},
+  {text:"I ___ not watching TV.",ans:"am"},
+  {text:"We ___ studying for the test.",ans:"are"},
+  {text:"___ your mum cooking dinner?",ans:"Is"},
+  {text:"Aibek ___ running in the park.",ans:"is"},
+  {text:"The students ___ not listening.",ans:"are"},
+  {text:"___ I talking too fast?",ans:"Am"},
+  {text:"My friends ___ not sleeping.",ans:"are"},
+  {text:"She ___ cleaning her room now.",ans:"is"},
+  {text:"___ you helping at home today?",ans:"Are"},
+]},
+{title:"2. Напиши -ing форму глагола",type:"typed",items:[
+  {q:"play → ___",ans:"playing"},
+  {q:"read → ___",ans:"reading"},
+  {q:"write → ___",ans:"writing"},
+  {q:"watch → ___",ans:"watching"},
+  {q:"cook → ___",ans:"cooking"},
+  {q:"eat → ___",ans:"eating"},
+  {q:"drink → ___",ans:"drinking"},
+  {q:"run → ___",ans:"running"},
+  {q:"swim → ___",ans:"swimming"},
+  {q:"sleep → ___",ans:"sleeping"},
+  {q:"study → ___",ans:"studying"},
+  {q:"listen → ___",ans:"listening"},
+  {q:"clean → ___",ans:"cleaning"},
+  {q:"help → ___",ans:"helping"},
+  {q:"talk → ___",ans:"talking"},
+]},
+{title:"3. Раскрой скобки (20 заданий)",type:"typed",items:[
+  {q:"She ___ (cook) dinner right now.",ans:"is cooking"},
+  {q:"They ___ (not / watch) TV at the moment.",ans:"are not watching||aren't watching"},
+  {q:"___ he ___ (swim) in the pool now?",ans:"is he swimming"},
+  {q:"I ___ (study) for my exam today.",ans:"am studying"},
+  {q:"We ___ (not / eat) lunch yet.",ans:"are not eating||aren't eating"},
+  {q:"Look! Aibek ___ (run) in the park.",ans:"is running"},
+  {q:"___ they ___ (play) football now?",ans:"are they playing"},
+  {q:"My sister ___ (listen) to music.",ans:"is listening"},
+  {q:"The children ___ (not / sleep).",ans:"are not sleeping||aren't sleeping"},
+  {q:"___ Nurlan ___ (read) a book?",ans:"is nurlan reading"},
+  {q:"I ___ (not / talk) to anyone.",ans:"am not talking"},
+  {q:"She ___ (write) a letter at the moment.",ans:"is writing"},
+  {q:"We ___ (clean) the house today.",ans:"are cleaning"},
+  {q:"___ your mum ___ (help) in the garden?",ans:"is your mum helping"},
+  {q:"He ___ (drink) water after his run.",ans:"is drinking"},
+  {q:"They ___ (not / study) right now.",ans:"are not studying||aren't studying"},
+  {q:"She ___ (eat) breakfast.",ans:"is eating"},
+  {q:"___ I ___ (play) well today?",ans:"am i playing"},
+  {q:"The dog ___ (run) around the garden.",ans:"is running"},
+  {q:"Nurlan and Aibek ___ (watch) a film.",ans:"are watching"},
+]},
+{title:"4. Множественный выбор",type:"choice",items:[
+  {q:"She ___ a book right now.",opts:["read","reads","is reading","reading"],ans:2},
+  {q:"They ___ not eating lunch.",opts:["is","am","are","be"],ans:2},
+  {q:"___ he swimming now?",opts:["Do","Are","Is","Am"],ans:2},
+  {q:"I ___ studying at the moment.",opts:["is","are","am","be"],ans:2},
+  {q:"My mum ___ cooking dinner.",opts:["cook","cooks","is cooking","are cooking"],ans:2},
+  {q:"We ___ not watching TV.",opts:["is","am","are","be"],ans:2},
+  {q:"___ Aibek running in the park?",opts:["Do","Are","Am","Is"],ans:3},
+  {q:"The students ___ listening carefully.",opts:["is","am","are","be"],ans:2},
+  {q:"She ___ not drinking coffee.",opts:["do","does","is","are"],ans:2},
+  {q:"___ they playing football now?",opts:["Is","Am","Are","Do"],ans:2},
+  {q:"He ___ writing a letter.",opts:["write","writes","is writing","are writing"],ans:2},
+  {q:"Look! She ___ sleeping on the sofa.",opts:["is","are","am","be"],ans:0},
+]},
+{title:"5. Утверждение / Отрицание / Вопрос (напиши полное предложение)",type:"typed",items:[
+  {q:"(+) She / cook / dinner / right now",ans:"she is cooking dinner right now"},
+  {q:"(−) I / watch / TV / at the moment",ans:"i am not watching tv at the moment||i'm not watching tv at the moment"},
+  {q:"(?) He / swim / in the pool / now",ans:"is he swimming in the pool now"},
+  {q:"(+) They / study / for their exam",ans:"they are studying for their exam"},
+  {q:"(−) Nurlan / eat / breakfast",ans:"nurlan is not eating breakfast||nurlan isn't eating breakfast"},
+  {q:"(?) She / read / a book",ans:"is she reading a book"},
+  {q:"(+) We / clean / the house / today",ans:"we are cleaning the house today"},
+  {q:"(−) My friends / play / football",ans:"my friends are not playing football||my friends aren't playing football"},
+  {q:"(?) Aibek / run / in the park",ans:"is aibek running in the park"},
+  {q:"(+) He / listen / to music / right now",ans:"he is listening to music right now"},
+  {q:"(−) She / write / a letter",ans:"she is not writing a letter||she isn't writing a letter"},
+  {q:"(?) They / drink / juice",ans:"are they drinking juice"},
+  {q:"(+) My mum / talk / on the phone",ans:"my mum is talking on the phone"},
+  {q:"(−) I / help / in the kitchen",ans:"i am not helping in the kitchen||i'm not helping in the kitchen"},
+  {q:"(?) We / sleep",ans:"are we sleeping"},
+]},
+{title:"6. Краткие ответы",type:"typed",items:[
+  {q:"Is she eating lunch? (Yes)",ans:"yes she is"},
+  {q:"Are they swimming? (No)",ans:"no they are not||no they aren't"},
+  {q:"Is Nurlan cooking? (Yes)",ans:"yes he is"},
+  {q:"Are you reading now? (No)",ans:"no i am not||no i'm not"},
+  {q:"Is your mum cleaning the house? (Yes)",ans:"yes she is"},
+  {q:"Are we studying? (No)",ans:"no we are not||no we aren't"},
+  {q:"Is he running in the park? (Yes)",ans:"yes he is"},
+  {q:"Are the students listening? (Yes)",ans:"yes they are"},
+  {q:"Is Aibek writing? (No)",ans:"no he is not||no he isn't"},
+  {q:"Are they watching a film? (Yes)",ans:"yes they are"},
+]},
+{title:"7. Преврати в отрицание",type:"typed",items:[
+  {q:"She is playing tennis.",ans:"she is not playing tennis||she isn't playing tennis"},
+  {q:"They are drinking juice.",ans:"they are not drinking juice||they aren't drinking juice"},
+  {q:"He is cooking breakfast.",ans:"he is not cooking breakfast||he isn't cooking breakfast"},
+  {q:"We are watching TV.",ans:"we are not watching tv||we aren't watching tv"},
+  {q:"Aibek is reading a book.",ans:"aibek is not reading a book||aibek isn't reading a book"},
+  {q:"My sister is running.",ans:"my sister is not running||my sister isn't running"},
+  {q:"The students are studying.",ans:"the students are not studying||the students aren't studying"},
+  {q:"She is listening to music.",ans:"she is not listening to music||she isn't listening to music"},
+  {q:"I am eating breakfast.",ans:"i am not eating breakfast||i'm not eating breakfast"},
+  {q:"They are cleaning their rooms.",ans:"they are not cleaning their rooms||they aren't cleaning their rooms"},
+]},
+{title:"8. Составь вопрос",type:"typed",items:[
+  {q:"(Yes/No) she / drink / coffee / right now",ans:"is she drinking coffee right now"},
+  {q:"(Yes/No) they / play / football / now",ans:"are they playing football now"},
+  {q:"(Yes/No) Nurlan / help / his mum / at home",ans:"is nurlan helping his mum at home"},
+  {q:"(Wh: What) she / eat / for lunch",ans:"what is she eating for lunch"},
+  {q:"(Wh: Where) he / run",ans:"where is he running"},
+  {q:"(Wh: Who) ___ is talking on the phone",ans:"who is talking on the phone"},
+  {q:"(Yes/No) you / swim / right now",ans:"are you swimming right now"},
+  {q:"(Wh: Why) they / not study",ans:"why are they not studying||why aren't they studying"},
+  {q:"(Wh: What) she / clean",ans:"what is she cleaning"},
+  {q:"(Yes/No) your parents / watch / TV",ans:"are your parents watching tv"},
+  {q:"(Wh: What) he / write",ans:"what is he writing"},
+  {q:"(Wh: Who) ___ is sleeping on the sofa",ans:"who is sleeping on the sofa"},
+]},
+{title:"9. Найди и исправь ошибку",type:"typed",items:[
+  {q:"She are eating lunch right now.",ans:"she is eating lunch right now"},
+  {q:"Are he swimming in the pool?",ans:"is he swimming in the pool"},
+  {q:"They is not watching TV.",ans:"they are not watching tv||they aren't watching tv"},
+  {q:"He playing football at the moment.",ans:"he is playing football at the moment"},
+  {q:"Is she cooks dinner?",ans:"is she cooking dinner"},
+  {q:"We is cleaning the house.",ans:"we are cleaning the house"},
+  {q:"Are she run every morning?",ans:"is she running every morning"},
+  {q:"My mum am not talking on the phone.",ans:"my mum is not talking on the phone||my mum isn't talking on the phone"},
+  {q:"He is drinkking water.",ans:"he is drinking water"},
+  {q:"Is they listening to music?",ans:"are they listening to music"},
+  {q:"She is writting a letter.",ans:"she is writing a letter"},
+  {q:"My friends is not helping at home.",ans:"my friends are not helping at home||my friends aren't helping at home"},
+]},
+{title:"10. Переведи на английский (RU→EN)",type:"typed",items:[
+  {q:"Она сейчас пьёт чай.",ans:"she is drinking tea now||she is drinking tea right now"},
+  {q:"Они не смотрят телевизор прямо сейчас.",ans:"they are not watching tv right now||they aren't watching tv right now"},
+  {q:"Ты помогаешь маме прямо сейчас?",ans:"are you helping your mum right now"},
+  {q:"Он не бежит в парке.",ans:"he is not running in the park||he isn't running in the park"},
+  {q:"Мы прямо сейчас учим английский.",ans:"we are studying english right now"},
+  {q:"Нурлан плавает в бассейне.",ans:"nurlan is swimming in the pool"},
+  {q:"Моя мама готовит ужин прямо сейчас.",ans:"my mum is cooking dinner right now||my mom is cooking dinner right now"},
+  {q:"Он читает книгу?",ans:"is he reading a book"},
+  {q:"Дети не едят.",ans:"the children are not eating||the children aren't eating"},
+  {q:"Айбек пишет письмо в данный момент.",ans:"aibek is writing a letter at the moment"},
+  {q:"Они убирают комнату сейчас.",ans:"they are cleaning the room now||they are cleaning their room now"},
+  {q:"Ты слушаешь музыку?",ans:"are you listening to music"},
+]},
+{title:"11. Восстанови порядок слов",type:"word-order",items:[
+  {words:["She","is","reading","right","now","a","book"],ans:"she is reading a book right now"},
+  {words:["are","they","football","playing","now"],ans:"are they playing football now"},
+  {words:["cooking","is","not","dinner","he"],ans:"he is not cooking dinner"},
+  {words:["my","mum","is","cleaning","the","kitchen"],ans:"my mum is cleaning the kitchen"},
+  {words:["is","she","swimming","at","the","moment"],ans:"is she swimming at the moment"},
+  {words:["are","not","they","eating","right","now"],ans:"they are not eating right now"},
+  {words:["Aibek","is","studying","English","today"],ans:"aibek is studying english today"},
+  {words:["are","your","parents","helping","you"],ans:"are your parents helping you"},
+  {words:["he","is","not","running","right","now"],ans:"he is not running right now"},
+  {words:["Nurlan","is","listening","to","music","now"],ans:"nurlan is listening to music now"},
+]},
+{title:"12. «Сейчас» vs «Всегда» — маркеры времени",type:"typed",items:[
+  {q:"She is cooking dinner ___. (прямо сейчас)",ans:"right now||now||at the moment"},
+  {q:"They are playing football ___. (сейчас)",ans:"now||right now||at the moment"},
+  {q:"Look! He is ___. (бежит → глагол)",ans:"running"},
+  {q:"___ Listen! She is talking on the phone. — Какой маркер подходит?",ans:"listen"},
+  {q:"I am studying ___. (сегодня)",ans:"today"},
+  {q:"We are cleaning the house ___. (прямо сейчас)",ans:"right now||now||at the moment"},
+  {q:"She is not sleeping ___. (в данный момент)",ans:"at the moment||right now||now"},
+  {q:"___ he running? — Вставь вспомогательный",ans:"is"},
+]},
+{title:"13. Мини-текст с пропусками",type:"typed",items:[
+  {q:"It is Saturday morning. Aibek ___ (not / study).",ans:"is not studying||isn't studying"},
+  {q:"He ___ (eat) breakfast with his family.",ans:"is eating"},
+  {q:"His mum ___ (cook) eggs.",ans:"is cooking"},
+  {q:"His dad ___ (read) the newspaper.",ans:"is reading"},
+  {q:"His little sister ___ (not / help); she ___ (play). [first gap]",ans:"is not helping||isn't helping"},
+  {q:"His little sister ___ (not / help); she ___ (play). [second gap]",ans:"is playing"},
+  {q:"Aibek ___ (listen) to music on his phone.",ans:"is listening"},
+  {q:"The dog ___ (run) around the garden right now.",ans:"is running"},
+]},
+{title:"14. Финальный тест (смешанный)",type:"choice",items:[
+  {q:"My sister ___ tennis right now.",opts:["play","plays","is playing","playing"],ans:2},
+  {q:"___ they drinking coffee?",opts:["Does","Are","Do","Is"],ans:1},
+  {q:"He ___ not eating vegetables.",opts:["do","does","is","are"],ans:2},
+  {q:"The students ___ after class now.",opts:["studies","study","are studying","studied"],ans:2},
+  {q:"She ___ her room right now.",opts:["clean","cleans","is cleaning","cleaning"],ans:2},
+  {q:"___ Aibek swimming at the moment?",opts:["Do","Are","Does","Is"],ans:3},
+  {q:"They ___ a film right now.",opts:["watches","watch","are watching","watched"],ans:2},
+  {q:"My mum ___ not helping in the garden.",opts:["do","does","is","are"],ans:2},
+  {q:"I ___ books at the moment.",opts:["reads","read","am reading","reading"],ans:2},
+  {q:"___ she running now?",opts:["Do","Are","Does","Is"],ans:3},
+]}
+];
+
+const SPEAKING=[
+  "What are you doing right now?",
+  "What is your mum or dad doing at the moment?",
+  "Are you studying hard today?",
+  "What are your friends doing right now?",
+  "Is anyone in your family cooking? What are they cooking?",
+  "Are you listening to any music today?",
+  "What is happening outside your window right now?",
+  "Are you helping at home today? What are you doing?"
+];
+
+let itemCount=0;
+const container=document.getElementById('sections-container');
+function makeId(){return 'item-'+(++itemCount);}
+
+function renderInline(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    const parts=it.text.split('___');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body"><div class="item-line">
+      <span>${parts[0]}</span><span class="inline-gap"><input type="text" id="${id}" placeholder="…" autocomplete="off"></span>
+      <span>${parts[1]||''}</span>
+      <button class="btn btn-check btn-sm" onclick="checkInline('${id}','${it.ans}')">Проверить</button>
+      <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+
+function renderTyped(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const id=makeId();const row=document.createElement('div');row.className='item';
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label>${it.q}</label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="${id}" placeholder="Введите ответ…" autocomplete="off">
+        <button class="btn btn-check btn-sm" onclick="checkTyped('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <span class="fb" id="fb-${id}"></span></div></div>`;
+    div.appendChild(row);
+    row.querySelector('input').addEventListener('keydown',e=>{if(e.key==='Enter')row.querySelector('.btn-check').click();});
+  });
+  addSecActions(div);container.appendChild(div);
+}
+
+function renderChoice(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3>`;
+  sec.items.forEach((it,i)=>{
+    const name='q'+makeId();const row=document.createElement('div');row.className='item';
+    let optsHtml=it.opts.map((o,oi)=>`<label><input type="radio" name="${name}" value="${oi}" onchange="checkChoice(this,'${name}',${it.ans})"> ${o}</label>`).join('');
+    row.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <div style="margin-bottom:4px;">${it.q}</div>
+      <div class="choices" id="choices-${name}">${optsHtml}</div>
+      <span class="fb" id="fb-${name}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+
+function renderWordOrder(sec){
+  const div=document.createElement('div');div.className='section';
+  div.innerHTML=`<h3>${sec.title}</h3><p style="font-size:.85rem;color:var(--muted);margin-bottom:10px;">Нажми на слово, чтобы добавить в ответ. Нажми на слово в ответе, чтобы убрать.</p>`;
+  sec.items.forEach((it,i)=>{
+    const id='wo-'+makeId();const row=document.createElement('div');row.className='item';
+    row.style.cssText='flex-direction:column;align-items:flex-start;';
+    const shuffled=[...it.words].sort(()=>Math.random()-.5);
+    row.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:6px;"><span class="item-num">${i+1}.</span></div>
+      <div class="word-chips" id="chips-${id}">${shuffled.map(w=>`<span class="chip" onclick="addChip(this,'${id}')">${w}</span>`).join('')}</div>
+      <div>Ответ: <div class="word-answer" id="ans-${id}"></div></div>
+      <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+        <button class="btn btn-check btn-sm" onclick="checkWO('${id}','${it.ans.replace(/'/g,"\\'")}')">Проверить</button>
+        <button class="btn btn-reset btn-sm" onclick="resetWO('${id}')">↺</button>
+        <span class="fb" id="fb-${id}"></span></div>`;
+    div.appendChild(row);
+  });
+  addSecActions(div);container.appendChild(div);
+}
+
+function addSecActions(div){
+  const bar=document.createElement('div');bar.className='sec-actions';
+  bar.innerHTML=`<button class="btn btn-check btn-sm" onclick="checkAll(this)">✔ Проверить все</button>
+    <button class="btn btn-show btn-sm" onclick="showAll(this)">👁 Показать ответы</button>
+    <button class="btn btn-reset btn-sm" onclick="resetAll(this)">↺ Сбросить</button>`;
+  div.appendChild(bar);
+}
+
+function checkInline(id,ans){
+  const inp=document.getElementById(id);const fb=document.getElementById('fb-'+id);
+  const ok=checkAns(inp.value,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{inp.value=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function checkTyped(id,ans){checkInline(id,ans);}
+function checkChoice(radio,name,correctIdx){
+  const fb=document.getElementById('fb-'+name);const ok=parseInt(radio.value)===correctIdx;
+  setItemResult(name,ok);fb.textContent=ok?'✓ Верно!':'✗ Неверно';fb.className='fb '+(ok?'ok':'err');
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>r.disabled=true);
+}
+function checkWO(id,ans){
+  const ansDiv=document.getElementById('ans-'+id);const fb=document.getElementById('fb-'+id);
+  const user=Array.from(ansDiv.querySelectorAll('.chip')).map(c=>c.textContent).join(' ');
+  const ok=checkAns(user,ans);setItemResult(id,ok);
+  fb.textContent=ok?'✓':'✗';fb.className='fb '+(ok?'ok':'err');
+  if(!ok){let sb=fb.nextElementSibling;if(!sb||!sb.classList.contains('show-ans')){
+    const btn=document.createElement('button');btn.className='show-ans';btn.textContent='Показать ответ';
+    btn.onclick=()=>{ansDiv.innerHTML='';ansDiv.textContent=ans.split('||')[0];fb.textContent='';btn.remove();};fb.after(btn);}}
+}
+function addChip(chip,id){
+  const ansDiv=document.getElementById('ans-'+id);const c=document.createElement('span');
+  c.className='chip';c.textContent=chip.textContent;
+  c.onclick=()=>{chip.style.visibility='visible';c.remove();};
+  ansDiv.appendChild(c);chip.style.visibility='hidden';
+}
+function resetWO(id){
+  const ansDiv=document.getElementById('ans-'+id);
+  Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove());
+  document.querySelectorAll(`#chips-${id} .chip`).forEach(c=>c.style.visibility='visible');
+  const fb=document.getElementById('fb-'+id);
+  if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+  updateCounter();fb.textContent='';
+}
+function checkAll(btn){
+  const sec=btn.closest('.section');
+  sec.querySelectorAll('.btn-check.btn-sm').forEach(b=>{if(b!==btn&&b.textContent.trim()==='Проверить')b.click();});
+}
+function showAll(btn){btn.closest('.section').querySelectorAll('.show-ans').forEach(b=>b.click());}
+function resetAll(btn){
+  const sec=btn.closest('.section');
+  sec.querySelectorAll('input[type=text]').forEach(inp=>{
+    const id=inp.id;if(!id)return;
+    if(checked[id]===true)correct--;if(checked[id]!==undefined)delete checked[id];
+    inp.value='';const fb=document.getElementById('fb-'+id);
+    if(fb){fb.textContent='';const sb=fb.nextElementSibling;if(sb&&sb.classList.contains('show-ans'))sb.remove();}
+  });
+  sec.querySelectorAll('input[type=radio]').forEach(r=>{
+    r.checked=false;r.disabled=false;const name=r.name;
+    const fb=document.getElementById('fb-'+name);if(fb)fb.textContent='';
+    if(checked[name]!==undefined){if(checked[name]===true)correct--;delete checked[name];}
+  });
+  sec.querySelectorAll('.word-answer').forEach(ansDiv=>Array.from(ansDiv.querySelectorAll('.chip')).forEach(c=>c.remove()));
+  sec.querySelectorAll('.word-chips .chip').forEach(c=>c.style.visibility='visible');
+  sec.querySelectorAll('.fb').forEach(f=>f.textContent='');
+  updateCounter();
+}
+
+function renderSpeaking(){
+  const div=document.getElementById('speaking-items');
+  SPEAKING.forEach((q,i)=>{
+    const item=document.createElement('div');item.className='item';
+    item.innerHTML=`<span class="item-num">${i+1}.</span><div class="item-body">
+      <label style="margin-bottom:4px;">${q}</label>
+      <textarea placeholder="Напиши свой ответ здесь…" rows="2"></textarea></div>`;
+    div.appendChild(item);
+  });
+}
+
+SECTIONS.forEach(sec=>{
+  if(sec.type==='inline')renderInline(sec);
+  else if(sec.type==='typed')renderTyped(sec);
+  else if(sec.type==='choice')renderChoice(sec);
+  else if(sec.type==='word-order')renderWordOrder(sec);
+});
+renderSpeaking();
+let totalItems=0;SECTIONS.forEach(s=>totalItems+=s.items.length);
+total=totalItems;
+document.getElementById('hdr-sub').textContent=SECTIONS.length+' разделов, '+totalItems+' заданий и раздел для речи';
+updateCounter();
+</script>
+</body>
+</html>

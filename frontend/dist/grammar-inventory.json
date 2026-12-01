@@ -1,0 +1,715 @@
+{
+  "present-simple": {
+    "tenseName": "Present Simple",
+    "accentColor": "#4f46e5",
+    "formula": {
+      "affirmative": "I/You/We/They + V1 | He/She/It + V1+s",
+      "negative": "I/You/We/They + don't + V1 | He/She/It + doesn't + V1",
+      "question": "Do + I/you/we/they + V1? | Does + he/she/it + V1?"
+    },
+    "timeMarkers": ["every day", "always", "usually", "often", "sometimes", "never", "on Mondays"],
+    "examples": [
+      "She reads every evening. → He/she/it + reads",
+      "They don't watch TV on Sundays."
+    ],
+    "verbs": [
+      { "base": "play",   "v1s": "plays",   "ing": "playing"   },
+      { "base": "read",   "v1s": "reads",   "ing": "reading"   },
+      { "base": "write",  "v1s": "writes",  "ing": "writing"   },
+      { "base": "watch",  "v1s": "watches", "ing": "watching"  },
+      { "base": "cook",   "v1s": "cooks",   "ing": "cooking"   },
+      { "base": "eat",    "v1s": "eats",    "ing": "eating"    },
+      { "base": "drink",  "v1s": "drinks",  "ing": "drinking"  },
+      { "base": "run",    "v1s": "runs",    "ing": "running"   },
+      { "base": "swim",   "v1s": "swims",   "ing": "swimming"  },
+      { "base": "sleep",  "v1s": "sleeps",  "ing": "sleeping"  },
+      { "base": "study",  "v1s": "studies", "ing": "studying"  },
+      { "base": "listen", "v1s": "listens", "ing": "listening" },
+      { "base": "clean",  "v1s": "cleans",  "ing": "cleaning"  },
+      { "base": "help",   "v1s": "helps",   "ing": "helping"   },
+      { "base": "talk",   "v1s": "talks",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "V1+s (he/she/it)", "-ing"],
+    "sections": [
+      { "id": 1,  "title": "1. Выбери вспомогательный глагол",                              "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Форма глагола (V1 или V1+s)",                                "type": "inline", "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (20 заданий)",                                "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. Утверждение / Отрицание / Вопрос (напиши полное предложение)","type": "typed",  "itemCount": 15 },
+      { "id": 6,  "title": "6. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 7,  "title": "7. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 9,  "title": "9. Найди и исправь ошибку",                                     "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 12, "title": "12. Маркеры времени (вставь подходящий маркер)",                "type": "typed",  "itemCount": 8  },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What do you usually do in the morning?",
+      "How often do you help at home?",
+      "Does your mum or dad cook dinner?",
+      "What do you eat for breakfast every day?",
+      "Do you study English every day? Why / Why not?",
+      "How often do you play sport or run?",
+      "What does your best friend do after school?",
+      "Do you read books? What do you read?"
+    ]
+  },
+
+  "present-continuous": {
+    "tenseName": "Present Continuous",
+    "accentColor": "#0891b2",
+    "formula": {
+      "affirmative": "Subject + am/is/are + V-ing",
+      "negative": "Subject + am/is/are + not + V-ing",
+      "question": "Am/Is/Are + subject + V-ing?"
+    },
+    "timeMarkers": ["now", "right now", "at the moment", "today", "look!", "listen!"],
+    "examples": [
+      "She is reading right now. → is + reading",
+      "They are not watching TV at the moment."
+    ],
+    "verbs": [
+      { "base": "play",   "ing": "playing"   },
+      { "base": "read",   "ing": "reading"   },
+      { "base": "write",  "ing": "writing"   },
+      { "base": "watch",  "ing": "watching"  },
+      { "base": "cook",   "ing": "cooking"   },
+      { "base": "eat",    "ing": "eating"    },
+      { "base": "drink",  "ing": "drinking"  },
+      { "base": "run",    "ing": "running"   },
+      { "base": "swim",   "ing": "swimming"  },
+      { "base": "sleep",  "ing": "sleeping"  },
+      { "base": "study",  "ing": "studying"  },
+      { "base": "listen", "ing": "listening" },
+      { "base": "clean",  "ing": "cleaning"  },
+      { "base": "help",   "ing": "helping"   },
+      { "base": "talk",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "-ing форма"],
+    "sections": [
+      { "id": 1,  "title": "1. Выбери вспомогательный глагол (am / is / are)",              "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши -ing форму глагола",                                  "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (20 заданий)",                                "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. Утверждение / Отрицание / Вопрос (напиши полное предложение)","type": "typed",  "itemCount": 15 },
+      { "id": 6,  "title": "6. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 7,  "title": "7. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 9,  "title": "9. Найди и исправь ошибку",                                     "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 12, "title": "12. «Сейчас» vs «Всегда» — маркеры времени",                   "type": "typed",  "itemCount": 8  },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What are you doing right now?",
+      "What is your mum or dad doing at the moment?",
+      "Are you studying hard today?",
+      "What are your friends doing right now?",
+      "Is anyone in your family cooking? What are they cooking?",
+      "Are you listening to any music today?",
+      "What is happening outside your window right now?",
+      "Are you helping at home today? What are you doing?"
+    ]
+  },
+
+  "present-perfect": {
+    "tenseName": "Present Perfect",
+    "accentColor": "#059669",
+    "formula": {
+      "affirmative": "Subject + have/has + V3",
+      "negative": "Subject + have/has + not + V3",
+      "question": "Have/Has + subject + V3?"
+    },
+    "timeMarkers": ["already", "yet", "just", "ever", "never", "since", "for"],
+    "examples": [
+      "She has already eaten dinner. → has + eaten (V3)",
+      "They haven't swum yet."
+    ],
+    "verbs": [
+      { "base": "play",   "v2": "played",   "v3": "played"   },
+      { "base": "read",   "v2": "read",     "v3": "read"     },
+      { "base": "write",  "v2": "wrote",    "v3": "written"  },
+      { "base": "watch",  "v2": "watched",  "v3": "watched"  },
+      { "base": "cook",   "v2": "cooked",   "v3": "cooked"   },
+      { "base": "eat",    "v2": "ate",      "v3": "eaten"    },
+      { "base": "drink",  "v2": "drank",    "v3": "drunk"    },
+      { "base": "run",    "v2": "ran",      "v3": "run"      },
+      { "base": "swim",   "v2": "swam",     "v3": "swum"     },
+      { "base": "sleep",  "v2": "slept",    "v3": "slept"    },
+      { "base": "study",  "v2": "studied",  "v3": "studied"  },
+      { "base": "listen", "v2": "listened", "v3": "listened" },
+      { "base": "clean",  "v2": "cleaned",  "v3": "cleaned"  },
+      { "base": "help",   "v2": "helped",   "v3": "helped"   },
+      { "base": "talk",   "v2": "talked",   "v3": "talked"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "V2 (Past Simple)", "V3 (Past Participle)"],
+    "sections": [
+      { "id": 1,  "title": "1. Выбери вспомогательный глагол (have / has)",                 "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши V3 (причастие прошедшего времени)",                   "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (20 заданий)",                                "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. already / yet / just / ever / never — вставь подходящее слово","type": "typed", "itemCount": 10 },
+      { "id": 6,  "title": "6. since / for — выбери правильное слово",                      "type": "typed",  "itemCount": 8  },
+      { "id": 7,  "title": "7. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 8,  "title": "8. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 10, "title": "10. Составь вопрос",                                            "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "Have you ever swum in the sea or a river?",
+      "What have you already done today?",
+      "Have you eaten breakfast today?",
+      "How long have you studied English?",
+      "Have you ever helped someone cook dinner?",
+      "Have you read any books this month?",
+      "What sport have you played this week?",
+      "Have you ever talked to someone in English?"
+    ]
+  },
+
+  "present-perfect-continuous": {
+    "tenseName": "Present Perfect Continuous",
+    "accentColor": "#0d9488",
+    "formula": {
+      "affirmative": "Subject + have/has + been + V-ing",
+      "negative": "Subject + have/has + not + been + V-ing",
+      "question": "Have/Has + subject + been + V-ing?"
+    },
+    "timeMarkers": ["for", "since", "all day", "all morning", "how long"],
+    "examples": [
+      "She has been studying for two hours. → has + been + studying",
+      "They haven't been eating since morning."
+    ],
+    "verbs": [
+      { "base": "play",   "ing": "playing"   },
+      { "base": "read",   "ing": "reading"   },
+      { "base": "write",  "ing": "writing"   },
+      { "base": "watch",  "ing": "watching"  },
+      { "base": "cook",   "ing": "cooking"   },
+      { "base": "eat",    "ing": "eating"    },
+      { "base": "drink",  "ing": "drinking"  },
+      { "base": "run",    "ing": "running"   },
+      { "base": "swim",   "ing": "swimming"  },
+      { "base": "sleep",  "ing": "sleeping"  },
+      { "base": "study",  "ing": "studying"  },
+      { "base": "listen", "ing": "listening" },
+      { "base": "clean",  "ing": "cleaning"  },
+      { "base": "help",   "ing": "helping"   },
+      { "base": "talk",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "-ing форма"],
+    "sections": [
+      { "id": 1,  "title": "1. Выбери вспомогательный глагол (have been / has been)",        "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши правильную форму (have/has been + V-ing)",             "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (20 заданий)",                                "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. for / since — выбери правильное слово",                      "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "How long have you been studying English?",
+      "What have you been doing this morning?",
+      "Have you been eating well this week?",
+      "How long have you been living in your city?",
+      "Have you been helping at home lately?",
+      "What sport have you been doing recently?",
+      "How long have you been reading your current book?",
+      "Have you been sleeping well this week?"
+    ]
+  },
+
+  "past-simple": {
+    "tenseName": "Past Simple",
+    "accentColor": "#b45309",
+    "formula": {
+      "affirmative": "Subject + V2 (all persons)",
+      "negative": "Subject + didn't + V1",
+      "question": "Did + subject + V1?"
+    },
+    "timeMarkers": ["yesterday", "last week", "last night", "ago", "in 2020"],
+    "examples": [
+      "She ate lunch yesterday. → ate (V2, нет 's')",
+      "They didn't watch TV last night."
+    ],
+    "verbs": [
+      { "base": "play",   "v2": "played",   "v3": "played"   },
+      { "base": "read",   "v2": "read",     "v3": "read"     },
+      { "base": "write",  "v2": "wrote",    "v3": "written"  },
+      { "base": "watch",  "v2": "watched",  "v3": "watched"  },
+      { "base": "cook",   "v2": "cooked",   "v3": "cooked"   },
+      { "base": "eat",    "v2": "ate",      "v3": "eaten"    },
+      { "base": "drink",  "v2": "drank",    "v3": "drunk"    },
+      { "base": "run",    "v2": "ran",      "v3": "run"      },
+      { "base": "swim",   "v2": "swam",     "v3": "swum"     },
+      { "base": "sleep",  "v2": "slept",    "v3": "slept"    },
+      { "base": "study",  "v2": "studied",  "v3": "studied"  },
+      { "base": "listen", "v2": "listened", "v3": "listened" },
+      { "base": "clean",  "v2": "cleaned",  "v3": "cleaned"  },
+      { "base": "help",   "v2": "helped",   "v3": "helped"   },
+      { "base": "talk",   "v2": "talked",   "v3": "talked"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "V2 (Past Simple)", "V3 (Past Participle)"],
+    "sections": [
+      { "id": 1,  "title": "1. Выбери вспомогательный глагол (did / didn't)",               "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши V2 (Past Simple форму)",                              "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (20 заданий)",                                "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 6,  "title": "6. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 7,  "title": "7. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 9,  "title": "9. Найди и исправь ошибку",                                     "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 12, "title": "12. Маркеры времени (вставь подходящий маркер)",                "type": "typed",  "itemCount": 8  },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What did you do yesterday evening?",
+      "Did you help at home last week?",
+      "What did you eat for breakfast this morning?",
+      "Did you study last night? What did you study?",
+      "Where did you swim or play sport last summer?",
+      "What did your best friend do last weekend?",
+      "Did you read any books last month?",
+      "What did your mum or dad cook for dinner last night?"
+    ]
+  },
+
+  "past-continuous": {
+    "tenseName": "Past Continuous",
+    "accentColor": "#7c3aed",
+    "formula": {
+      "affirmative": "Subject + was/were + V-ing",
+      "negative": "Subject + was/were + not + V-ing",
+      "question": "Was/Were + subject + V-ing?"
+    },
+    "timeMarkers": ["at 5 pm yesterday", "when", "while", "all evening", "at that moment"],
+    "examples": [
+      "She was reading at 5 pm. → was + reading",
+      "They were watching TV when I called."
+    ],
+    "verbs": [
+      { "base": "play",   "ing": "playing"   },
+      { "base": "read",   "ing": "reading"   },
+      { "base": "write",  "ing": "writing"   },
+      { "base": "watch",  "ing": "watching"  },
+      { "base": "cook",   "ing": "cooking"   },
+      { "base": "eat",    "ing": "eating"    },
+      { "base": "drink",  "ing": "drinking"  },
+      { "base": "run",    "ing": "running"   },
+      { "base": "swim",   "ing": "swimming"  },
+      { "base": "sleep",  "ing": "sleeping"  },
+      { "base": "study",  "ing": "studying"  },
+      { "base": "listen", "ing": "listening" },
+      { "base": "clean",  "ing": "cleaning"  },
+      { "base": "help",   "ing": "helping"   },
+      { "base": "talk",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "-ing форма"],
+    "sections": [
+      { "id": 1,  "title": "1. Выбери was или were",                                        "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши -ing форму глагола",                                  "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (20 заданий)",                                "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. while — соединение двух действий",                           "type": "typed",  "itemCount": 8  },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What were you doing at 5 pm yesterday?",
+      "What was your mum or dad doing at 7 pm yesterday?",
+      "Were you studying at 8 pm last night?",
+      "What were your friends doing when you last saw them?",
+      "What were you eating when you got home from school yesterday?",
+      "Was anyone in your family cooking at 6 pm yesterday?",
+      "What were you listening to this time yesterday?",
+      "Were you helping at home when your mum called you?"
+    ]
+  },
+
+  "past-perfect": {
+    "tenseName": "Past Perfect",
+    "accentColor": "#1e40af",
+    "formula": {
+      "affirmative": "Subject + had + V3",
+      "negative": "Subject + had + not + V3 (hadn't)",
+      "question": "Had + subject + V3?"
+    },
+    "timeMarkers": ["before", "after", "by the time", "already", "when", "as soon as"],
+    "examples": [
+      "She had already eaten before he arrived. → had + V3",
+      "They hadn't studied before the exam.",
+      "Had he read the book before the film?"
+    ],
+    "verbs": [
+      { "base": "play",   "v2": "played",   "v3": "played"   },
+      { "base": "read",   "v2": "read",     "v3": "read"     },
+      { "base": "write",  "v2": "wrote",    "v3": "written"  },
+      { "base": "watch",  "v2": "watched",  "v3": "watched"  },
+      { "base": "cook",   "v2": "cooked",   "v3": "cooked"   },
+      { "base": "eat",    "v2": "ate",      "v3": "eaten"    },
+      { "base": "drink",  "v2": "drank",    "v3": "drunk"    },
+      { "base": "run",    "v2": "ran",      "v3": "run"      },
+      { "base": "swim",   "v2": "swam",     "v3": "swum"     },
+      { "base": "sleep",  "v2": "slept",    "v3": "slept"    },
+      { "base": "study",  "v2": "studied",  "v3": "studied"  },
+      { "base": "listen", "v2": "listened", "v3": "listened" },
+      { "base": "clean",  "v2": "cleaned",  "v3": "cleaned"  },
+      { "base": "help",   "v2": "helped",   "v3": "helped"   },
+      { "base": "talk",   "v2": "talked",   "v3": "talked"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "V2 (Past Simple)", "V3 (Past Participle)"],
+    "sections": [
+      { "id": 1,  "title": "1. Вставь «had» или «hadn't»",                                  "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши V3 (Past Participle форму)",                          "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (Past Perfect)",                              "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. Before / After — выбери правильное время",                   "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "Had you ever swum in the sea before you were ten?",
+      "What had you eaten before you came to school today?",
+      "Had you studied English before you started this course?",
+      "What had you read before you went to sleep last night?",
+      "Had you ever helped someone cook dinner before?",
+      "Had you run or played sport before this week?",
+      "What had you cleaned before your parents came home?",
+      "Had you talked to anyone in English before today?"
+    ]
+  },
+
+  "past-perfect-continuous": {
+    "tenseName": "Past Perfect Continuous",
+    "accentColor": "#5b21b6",
+    "formula": {
+      "affirmative": "Subject + had + been + V-ing",
+      "negative": "Subject + had + not + been + V-ing (hadn't been)",
+      "question": "Had + subject + been + V-ing?"
+    },
+    "timeMarkers": ["for", "since", "all day", "when", "before", "how long"],
+    "examples": [
+      "She had been cooking for two hours before he arrived.",
+      "They hadn't been studying when the test started.",
+      "Had he been running before it rained?"
+    ],
+    "verbs": [
+      { "base": "play",   "ing": "playing"   },
+      { "base": "read",   "ing": "reading"   },
+      { "base": "write",  "ing": "writing"   },
+      { "base": "watch",  "ing": "watching"  },
+      { "base": "cook",   "ing": "cooking"   },
+      { "base": "eat",    "ing": "eating"    },
+      { "base": "drink",  "ing": "drinking"  },
+      { "base": "run",    "ing": "running"   },
+      { "base": "swim",   "ing": "swimming"  },
+      { "base": "sleep",  "ing": "sleeping"  },
+      { "base": "study",  "ing": "studying"  },
+      { "base": "listen", "ing": "listening" },
+      { "base": "clean",  "ing": "cleaning"  },
+      { "base": "help",   "ing": "helping"   },
+      { "base": "talk",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "-ing form"],
+    "sections": [
+      { "id": 1,  "title": "1. Вставь «had been» или «hadn't been»",                        "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши -ing форму",                                          "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (Past Perfect Continuous)",                   "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. For / Since — вставь правильный предлог",                    "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "How long had you been studying English before you started this course?",
+      "What had you been doing all morning before lunch today?",
+      "Had you been playing any sport before this year? For how long?",
+      "How long had you been sleeping before your mum woke you up today?",
+      "What had you been watching before you went to bed last night?",
+      "Had you been helping at home before the weekend? What were you doing?",
+      "How long had you been listening to English songs before you understood the words?",
+      "What had you been reading before you came to school today?"
+    ]
+  },
+
+  "future-simple": {
+    "tenseName": "Future Simple",
+    "accentColor": "#0369a1",
+    "formula": {
+      "affirmative": "Subject + will + V1",
+      "negative": "Subject + will + not + V1 (won't)",
+      "question": "Will + subject + V1?"
+    },
+    "timeMarkers": ["tomorrow", "next week", "soon", "in the future", "one day"],
+    "examples": [
+      "She will play tennis tomorrow. → will + V1",
+      "They won't eat meat. → will not + V1",
+      "Will he study next week?"
+    ],
+    "verbs": [
+      { "base": "play",   "willForm": "will play"   },
+      { "base": "read",   "willForm": "will read"   },
+      { "base": "write",  "willForm": "will write"  },
+      { "base": "watch",  "willForm": "will watch"  },
+      { "base": "cook",   "willForm": "will cook"   },
+      { "base": "eat",    "willForm": "will eat"    },
+      { "base": "drink",  "willForm": "will drink"  },
+      { "base": "run",    "willForm": "will run"    },
+      { "base": "swim",   "willForm": "will swim"   },
+      { "base": "sleep",  "willForm": "will sleep"  },
+      { "base": "study",  "willForm": "will study"  },
+      { "base": "listen", "willForm": "will listen" },
+      { "base": "clean",  "willForm": "will clean"  },
+      { "base": "help",   "willForm": "will help"   },
+      { "base": "talk",   "willForm": "will talk"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base form — одинаково для всех лиц)"],
+    "sections": [
+      { "id": 1,  "title": "1. Вставь «will» или «won't»",                                  "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Раскрой скобки (Future Simple)",                             "type": "typed",  "itemCount": 20 },
+      { "id": 3,  "title": "3. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 4,  "title": "4. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 5,  "title": "5. Will / Won't — предсказания и решения",                      "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 7,  "title": "7. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 9,  "title": "9. Найди и исправь ошибку",                                     "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 12, "title": "12. Маркеры времени (вставь подходящий маркер)",                "type": "typed",  "itemCount": 8  },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What will you do tomorrow evening?",
+      "Will you help at home next weekend?",
+      "What will you eat for breakfast tomorrow?",
+      "Will you study tonight? What will you study?",
+      "Where will you swim or play sport next summer?",
+      "What will your best friend do next weekend?",
+      "Will you read any books next month?",
+      "What will your mum or dad cook for dinner tomorrow?"
+    ]
+  },
+
+  "future-continuous": {
+    "tenseName": "Future Continuous",
+    "accentColor": "#0891b2",
+    "formula": {
+      "affirmative": "Subject + will + be + V-ing",
+      "negative": "Subject + will + not + be + V-ing (won't be)",
+      "question": "Will + subject + be + V-ing?"
+    },
+    "timeMarkers": ["at this time tomorrow", "at 5 pm tomorrow", "this time next week", "while"],
+    "examples": [
+      "She will be cooking at 5 pm tomorrow.",
+      "They won't be studying while we are watching.",
+      "Will he be sleeping at 10 pm?"
+    ],
+    "verbs": [
+      { "base": "play",   "ing": "playing"   },
+      { "base": "read",   "ing": "reading"   },
+      { "base": "write",  "ing": "writing"   },
+      { "base": "watch",  "ing": "watching"  },
+      { "base": "cook",   "ing": "cooking"   },
+      { "base": "eat",    "ing": "eating"    },
+      { "base": "drink",  "ing": "drinking"  },
+      { "base": "run",    "ing": "running"   },
+      { "base": "swim",   "ing": "swimming"  },
+      { "base": "sleep",  "ing": "sleeping"  },
+      { "base": "study",  "ing": "studying"  },
+      { "base": "listen", "ing": "listening" },
+      { "base": "clean",  "ing": "cleaning"  },
+      { "base": "help",   "ing": "helping"   },
+      { "base": "talk",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "-ing form"],
+    "sections": [
+      { "id": 1,  "title": "1. Вставь «will be» или «won't be»",                            "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши -ing форму",                                          "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (Future Continuous)",                         "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. While — два одновременных действия в будущем",               "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What will you be doing at this time tomorrow?",
+      "What will you be eating at 7 pm tonight?",
+      "Will you be studying at 8 pm tonight? What will you be studying?",
+      "What will your mum be doing at 6 pm tomorrow?",
+      "What will you be doing this time next week?",
+      "Will you be playing any sport at 5 pm tomorrow?",
+      "What will your friends be doing at 10 pm tonight?",
+      "What will you be watching on TV this time tomorrow?"
+    ]
+  },
+
+  "future-perfect": {
+    "tenseName": "Future Perfect",
+    "accentColor": "#065f46",
+    "formula": {
+      "affirmative": "Subject + will + have + V3",
+      "negative": "Subject + will + not + have + V3 (won't have)",
+      "question": "Will + subject + have + V3?"
+    },
+    "timeMarkers": ["by tomorrow", "by next week", "by the time", "by then", "before"],
+    "examples": [
+      "She will have eaten dinner by 7 pm.",
+      "They won't have swum by then.",
+      "Will he have read the book by Friday?"
+    ],
+    "verbs": [
+      { "base": "play",   "v2": "played",   "v3": "played"   },
+      { "base": "read",   "v2": "read",     "v3": "read"     },
+      { "base": "write",  "v2": "wrote",    "v3": "written"  },
+      { "base": "watch",  "v2": "watched",  "v3": "watched"  },
+      { "base": "cook",   "v2": "cooked",   "v3": "cooked"   },
+      { "base": "eat",    "v2": "ate",      "v3": "eaten"    },
+      { "base": "drink",  "v2": "drank",    "v3": "drunk"    },
+      { "base": "run",    "v2": "ran",      "v3": "run"      },
+      { "base": "swim",   "v2": "swam",     "v3": "swum"     },
+      { "base": "sleep",  "v2": "slept",    "v3": "slept"    },
+      { "base": "study",  "v2": "studied",  "v3": "studied"  },
+      { "base": "listen", "v2": "listened", "v3": "listened" },
+      { "base": "clean",  "v2": "cleaned",  "v3": "cleaned"  },
+      { "base": "help",   "v2": "helped",   "v3": "helped"   },
+      { "base": "talk",   "v2": "talked",   "v3": "talked"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "V2 (Past Simple)", "V3 (Past Participle)"],
+    "sections": [
+      { "id": 1,  "title": "1. Вставь «will have» или «won't have»",                        "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши V3 (Past Participle форму)",                          "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (Future Perfect)",                            "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. «By» — выражения времени",                                   "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "What will you have read by the end of this month?",
+      "Will you have studied all the grammar topics by the end of this course?",
+      "What will you have eaten by 7 pm today?",
+      "Will you have swum in the sea by next summer?",
+      "What will you have written by the end of this week?",
+      "Will you have helped your parents by the weekend?",
+      "What will you have learned by the end of this year?",
+      "By tomorrow morning, how long will you have slept?"
+    ]
+  },
+
+  "future-perfect-continuous": {
+    "tenseName": "Future Perfect Continuous",
+    "accentColor": "#b45309",
+    "formula": {
+      "affirmative": "Subject + will + have + been + V-ing",
+      "negative": "Subject + will + not + have + been + V-ing (won't have been)",
+      "question": "Will + subject + have + been + V-ing?"
+    },
+    "timeMarkers": ["by", "for", "by the time", "how long"],
+    "examples": [
+      "She will have been cooking for two hours by 7 pm.",
+      "By next month, he will have been running for a year.",
+      "Will they have been studying for three hours by then?"
+    ],
+    "verbs": [
+      { "base": "play",   "ing": "playing"   },
+      { "base": "read",   "ing": "reading"   },
+      { "base": "write",  "ing": "writing"   },
+      { "base": "watch",  "ing": "watching"  },
+      { "base": "cook",   "ing": "cooking"   },
+      { "base": "eat",    "ing": "eating"    },
+      { "base": "drink",  "ing": "drinking"  },
+      { "base": "run",    "ing": "running"   },
+      { "base": "swim",   "ing": "swimming"  },
+      { "base": "sleep",  "ing": "sleeping"  },
+      { "base": "study",  "ing": "studying"  },
+      { "base": "listen", "ing": "listening" },
+      { "base": "clean",  "ing": "cleaning"  },
+      { "base": "help",   "ing": "helping"   },
+      { "base": "talk",   "ing": "talking"   }
+    ],
+    "verbTableColumns": ["Глагол", "V1 (base)", "-ing form"],
+    "sections": [
+      { "id": 1,  "title": "1. Вставь «will have been» или «won't have been»",              "type": "inline", "itemCount": 12 },
+      { "id": 2,  "title": "2. Напиши -ing форму",                                          "type": "typed",  "itemCount": 15 },
+      { "id": 3,  "title": "3. Раскрой скобки (Future Perfect Continuous)",                 "type": "typed",  "itemCount": 20 },
+      { "id": 4,  "title": "4. Множественный выбор",                                        "type": "choice", "itemCount": 12 },
+      { "id": 5,  "title": "5. For / By — выражения длительности",                         "type": "typed",  "itemCount": 10 },
+      { "id": 6,  "title": "6. Утверждение / Отрицание / Вопрос",                           "type": "typed",  "itemCount": 15 },
+      { "id": 7,  "title": "7. Краткие ответы",                                             "type": "typed",  "itemCount": 10 },
+      { "id": 8,  "title": "8. Преврати в отрицание",                                       "type": "typed",  "itemCount": 10 },
+      { "id": 9,  "title": "9. Составь вопрос",                                             "type": "typed",  "itemCount": 12 },
+      { "id": 10, "title": "10. Найди и исправь ошибку",                                    "type": "typed",  "itemCount": 12 },
+      { "id": 11, "title": "11. Переведи на английский (RU→EN)",                            "type": "typed",  "itemCount": 12 },
+      { "id": 12, "title": "12. Восстанови порядок слов",                                   "type": "word-order", "itemCount": 10 },
+      { "id": 13, "title": "13. Мини-текст с пропусками",                                   "type": "typed",  "itemCount": 8  },
+      { "id": 14, "title": "14. Финальный тест (смешанный)",                                "type": "choice", "itemCount": 10 }
+    ],
+    "speakingQuestions": [
+      "By next year, how long will you have been studying English?",
+      "By the summer, what sport will you have been doing for the longest time?",
+      "How long will you have been sleeping by the time you wake up tomorrow?",
+      "By the end of this month, how long will you have been reading your current book?",
+      "What will you have been doing for the most hours by the end of this week?",
+      "By next month, how long will you have been helping your parents at home?",
+      "How long will you have been learning to cook or swim by then?",
+      "By this time next year, what skill will you have been practising the longest?"
+    ]
+  }
+}
