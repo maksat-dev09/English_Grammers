@@ -1,9 +1,9 @@
 import { GrammarInventory } from '../types';
 
-// @ts-expect-error - JSON import with assert
+// @ts-ignore
 import grammarInventoryJson from '../../../grammar-inventory.json' assert { type: 'json' };
 
-export const grammarInventory: GrammarInventory = grammarInventoryJson;
+export const grammarInventory: GrammarInventory = grammarInventoryJson as GrammarInventory;
 
 export const tenseCategories = [
   {
