@@ -2,5 +2,5 @@
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/dist",
   "framework": "vite",
-  "installCommand": "npm ci --prefix frontend --ignore-scripts"
+  "installCommand": "npm install --prefix frontend"
 }
