@@ -3,5 +3,5 @@
   "outputDirectory": "frontend/dist",
   "framework": "vite",
   "nodeVersion": "20.x",
-  "installCommand": "npm ci"
+  "installCommand": "npm ci --no-scripts"
 }
