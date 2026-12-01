@@ -2,6 +2,5 @@
   "buildCommand": "cd frontend && npm ci && npm run build",
   "outputDirectory": "frontend/dist",
   "framework": "vite",
-  "nodeVersion": "20.x",
   "installCommand": "npm ci --no-scripts"
 }
